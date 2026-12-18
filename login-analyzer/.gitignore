@@ -1,0 +1,5 @@
+.venv/
+.idea/
+__pycache__/
+# التقرير فيه أسماء مستخدمين وعناوين حقيقية من جهازك - لا ترفعه على GitHub
+login_events_report.csv
