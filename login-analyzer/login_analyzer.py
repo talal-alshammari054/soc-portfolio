@@ -25,11 +25,15 @@ Detections (MITRE ATT&CK):
 Usage:
   python login_analyzer.py            # live Security log (needs Administrator)
   python login_analyzer.py --sample   # bundled demo data (sample_events.xml)
+  add --export-json to also save the results as JSON:
+    demo data -> dashboard/data/sample_results.json   (used by the dashboard)
+    live data -> output/live_results.json             (git-ignored, never published)
 """
 
 import argparse
 import csv
 import ctypes
+import json
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -58,6 +62,10 @@ SAMPLE_FILE = BASE_DIR / "sample_events.xml"
 # Everything written to output/ may contain real usernames, hostnames and IPs.
 # The folder is git-ignored and must never be committed.
 OUTPUT_DIR = BASE_DIR / "output"
+# The dashboard is committed and published, so it may only ever read demo results.
+DASHBOARD_DIR = BASE_DIR / "dashboard"
+SAMPLE_JSON = DASHBOARD_DIR / "data" / "sample_results.json"
+LIVE_JSON = OUTPUT_DIR / "live_results.json"
 
 # Demo timestamps are stored in UTC (like real Windows events) and shown in
 # Saudi time (UTC+3), so the demo gives the same result on every machine.
@@ -623,6 +631,78 @@ def export_csv(events: list[SecurityEvent], mode: str) -> Path:
     return path
 
 
+def mitre_url(technique: str) -> str:
+    return f"https://attack.mitre.org/techniques/{technique.replace('.', '/')}/"
+
+
+def build_results(events: list[SecurityEvent], alerts: list[Alert], mode: str) -> dict:
+    """Everything the dashboard needs, as plain JSON-friendly data."""
+    return {
+        "schema_version": 1,
+        "source": mode,
+        "period": {
+            "start": events[0].time.isoformat() if events else None,
+            "end": events[-1].time.isoformat() if events else None,
+        },
+        "summary": {
+            "events": len(events),
+            "alerts": len(alerts),
+            "events_by_status": {s: sum(e.status == s for e in events) for s in STATUS_RANK},
+            "alerts_by_status": {s: sum(a.status == s for a in alerts) for s in STATUS_RANK},
+        },
+        "events": [{
+            "id": e.index,
+            "event_id": e.event_id,
+            "name": e.name,
+            "category": e.category,
+            "status": e.status,
+            "time": e.time.isoformat(),
+            "user": e.user,
+            "actor": e.actor,
+            "domain": e.domain,
+            "source": e.source_ip,
+            "workstation": e.workstation,
+            "logon_type": e.logon_type,
+            "logon_type_name": LOGON_TYPES.get(e.logon_type, ""),
+            "failure_code": e.failure_code,
+            "failure_reason": describe_reason(e.failure_code) if e.event_id == 4625 else "",
+            "group": e.group,
+            "is_admin_group": e.is_admin_group,
+            "target_server": e.target_server,
+            "alert_ids": e.alert_ids,
+        } for e in events],
+        "alerts": [{
+            "id": a.id,
+            "kind": a.kind,
+            "severity": a.severity,
+            "status": a.status,
+            "title": a.title,
+            "time": a.time.isoformat(),
+            "time_end": a.time_end.isoformat(),
+            "duration_seconds": int((a.time_end - a.time).total_seconds()),
+            "source": a.source,
+            "actor": a.actor,
+            "users": a.users,
+            "count": len(a.events),
+            "mitre": [{"id": t, "name": MITRE_TECHNIQUES.get(t, ""), "url": mitre_url(t)}
+                      for t in a.mitre],
+            "event_ids": [e.index for e in a.events],
+            "details": a.details,
+        } for a in alerts],
+    }
+
+
+def export_json(results: dict, mode: str) -> Path:
+    """Demo results go to the dashboard; real results stay in the git-ignored output/ folder."""
+    path = SAMPLE_JSON if mode == "sample" else LIVE_JSON
+    # Safety net: data from the real Security log must never reach the published dashboard
+    if mode != "sample" and DASHBOARD_DIR in path.resolve().parents:
+        raise RuntimeError("refusing to write live data into the dashboard folder")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
 # ---------------------------------------------------------------------------
 def load_input(args: argparse.Namespace) -> tuple[str, str, str]:
     """Return (xml_text, mode, label). mode is "sample" or "live"."""
@@ -643,6 +723,9 @@ def main() -> int:
                         help="use sample_events.xml instead of the live Security log")
     parser.add_argument("--max", type=int, default=5000,
                         help="max events to read from the live log (default: 5000)")
+    parser.add_argument("--export-json", action="store_true",
+                        help="also save the results as JSON (demo data -> dashboard/data/, "
+                             "live data -> output/)")
     args = parser.parse_args()
 
     try:
@@ -665,6 +748,10 @@ def main() -> int:
 
     csv_path = export_csv(events, mode)
     print(f"\nFull event list saved to: {csv_path.relative_to(BASE_DIR)}")
+
+    if args.export_json:
+        json_path = export_json(build_results(events, alerts, mode), mode)
+        print(f"JSON results saved to:    {json_path.relative_to(BASE_DIR)}")
     return 0
 
 
