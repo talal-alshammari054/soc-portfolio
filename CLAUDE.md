@@ -30,6 +30,7 @@
                 source, actor, users[], count, mitre[{id, name, url}], event_ids[], details[] } ]
 }
 ```
+The top-level keys, `summary` and `alerts` are the same in every project. The fields inside `events` are project-specific (e.g. process-analyzer uses `process`, `command_line`, `decoded_command`, `parent`, `pid`), but every event keeps `id`, `event_id`, `name`, `category`, `status`, `time`, `user` and `alert_ids`.
 Status is always `normal` / `attention` / `critical`. Severity is `CRITICAL` / `HIGH` / `MEDIUM`, and only MEDIUM maps to `attention`.
 
 ## Dashboard
