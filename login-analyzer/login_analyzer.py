@@ -13,6 +13,15 @@ Events read:
   4740  User account locked out           4767  User account unlocked
   1102  Security log cleared
 
+Detections (MITRE ATT&CK):
+  Brute force ........................... T1110.001
+  Successful logon after failures ....... T1078
+  Password spraying ..................... T1110.003
+  Off-hours logon (00:00-05:00) ......... T1078
+  Account added to Administrators ....... T1098.007
+  New account made administrator ........ T1136.001 + T1098.007
+  Security log cleared .................. T1070.001
+
 Usage:
   python login_analyzer.py            # live Security log (needs Administrator)
   python login_analyzer.py --sample   # bundled demo data (sample_events.xml)
@@ -35,6 +44,11 @@ from pathlib import Path
 BRUTE_FORCE_THRESHOLD = 5                    # failed logons from one source...
 BRUTE_FORCE_WINDOW = timedelta(minutes=10)   # ...within this time window
 SUCCESS_AFTER_FAILURES_MIN = 3               # failures before a success that make it suspicious
+SPRAY_MIN_ACCOUNTS = 4                       # different accounts tried from one source...
+SPRAY_WINDOW = timedelta(minutes=30)         # ...within this time window
+OFF_HOURS = (0, 5)                           # 00:00-04:59 local time
+OFF_HOURS_LOGON_TYPES = {"2", "10", "11"}    # keyboard, RDP, cached - a person, not a service
+NEW_ADMIN_WINDOW = timedelta(minutes=30)     # account created -> added to Administrators
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -78,6 +92,10 @@ NULL_SID = "S-1-0-0"
 MITRE_TECHNIQUES = {
     "T1078": "Valid Accounts",
     "T1110.001": "Brute Force: Password Guessing",
+    "T1110.003": "Brute Force: Password Spraying",
+    "T1098.007": "Account Manipulation: Additional Local or Domain Groups",
+    "T1136.001": "Create Account: Local Account",
+    "T1070.001": "Indicator Removal: Clear Windows Event Logs",
 }
 
 # LogonType tells you HOW someone logged on - key information in an investigation
@@ -383,10 +401,128 @@ def detect_success_after_failures(failures: list[SecurityEvent],
     return alerts
 
 
+def detect_password_spraying(failures: list[SecurityEvent]) -> list[Alert]:
+    """One source trying few passwords on MANY accounts - slow enough to avoid lockouts."""
+    by_source = defaultdict(list)
+    for ev in failures:
+        by_source[ev.source_ip].append(ev)
+
+    alerts = []
+    for source, evs in by_source.items():
+        start, best, best_accounts = 0, [], 0
+        for end in range(len(evs)):
+            while evs[end].time - evs[start].time > SPRAY_WINDOW:
+                start += 1
+            window = evs[start:end + 1]
+            accounts = len({e.user.lower() for e in window})
+            if accounts > best_accounts:
+                best, best_accounts = window, accounts
+
+        if best_accounts >= SPRAY_MIN_ACCOUNTS:
+            users = sorted({e.user for e in best}, key=str.lower)
+            alerts.append(Alert(
+                kind="password_spraying",
+                severity="HIGH",
+                title=f"Possible password spraying from {source}",
+                mitre=["T1110.003"],
+                events=best,
+                source=source,
+                users=users,
+                details=[
+                    f"{len(users)} different accounts tried in "
+                    f"{format_duration(best[-1].time - best[0].time)} "
+                    f"({fmt(best[0].time)} -> {fmt(best[-1].time)})",
+                    f"Accounts tried: {', '.join(users)}",
+                ],
+            ))
+    return alerts
+
+
+def detect_off_hours_logons(successes: list[SecurityEvent]) -> list[Alert]:
+    """A person logging on in the middle of the night (local time of the analyzed log)."""
+    alerts = []
+    for ev in successes:
+        if ev.logon_type in OFF_HOURS_LOGON_TYPES and OFF_HOURS[0] <= ev.time.hour < OFF_HOURS[1]:
+            alerts.append(Alert(
+                kind="off_hours_logon",
+                severity="MEDIUM",
+                title=f"Off-hours logon: {ev.user} at {ev.time:%H:%M}",
+                mitre=["T1078"],
+                events=[ev],
+                source=ev.source_ip,
+                users=[ev.user],
+                details=[
+                    f"Logon at {fmt(ev.time)} from {ev.source_ip} "
+                    f"({describe_logon_type(ev.logon_type)})",
+                    f"Allowed window starts at {OFF_HOURS[1]:02d}:00",
+                ],
+            ))
+    return alerts
+
+
+def detect_admin_group_changes(events: list[SecurityEvent]) -> list[Alert]:
+    """Members added to Administrators - and the worse case: a brand-new account made admin."""
+    created = [e for e in events if e.event_id == 4720]
+    alerts = []
+    for added in (e for e in events if e.event_id == 4732 and e.is_admin_group):
+        creation = next((c for c in created
+                         if (c.user_sid and c.user_sid == added.user_sid)
+                         or c.user.lower() == added.user.lower()), None)
+        if creation and timedelta(0) <= added.time - creation.time <= NEW_ADMIN_WINDOW:
+            # Include the "account enabled" step if it happened in between
+            enabled = [e for e in events if e.event_id == 4722 and e.user_sid == creation.user_sid
+                       and creation.time <= e.time <= added.time]
+            alerts.append(Alert(
+                kind="new_admin_account",
+                severity="CRITICAL",
+                title=f"New account made administrator: {added.user}",
+                mitre=["T1136.001", "T1098.007"],
+                events=[creation, *enabled, added],
+                actor=added.actor,
+                users=[added.user],
+                details=[
+                    f"Created by {creation.actor} at {fmt(creation.time)}",
+                    f"Added to {added.group} by {added.actor} at {fmt(added.time)} "
+                    f"({format_duration(added.time - creation.time)} later)",
+                ],
+            ))
+        else:
+            alerts.append(Alert(
+                kind="admin_group_add",
+                severity="HIGH",
+                title=f"Account added to {added.group}: {added.user}",
+                mitre=["T1098.007"],
+                events=[added],
+                actor=added.actor,
+                users=[added.user],
+                details=[f"Added by {added.actor} at {fmt(added.time)}"],
+            ))
+    return alerts
+
+
+def detect_log_cleared(events: list[SecurityEvent]) -> list[Alert]:
+    """Clearing the Security log is rare in normal work and a classic way to hide tracks."""
+    return [Alert(
+        kind="log_cleared",
+        severity="CRITICAL",
+        title=f"Security log cleared by {ev.user}",
+        mitre=["T1070.001"],
+        events=[ev],
+        actor=ev.user,
+        users=[ev.user],
+        details=[f"Cleared at {fmt(ev.time)} by {ev.domain}\\{ev.user}"],
+    ) for ev in events if ev.event_id == 1102]
+
+
 def run_detections(events: list[SecurityEvent]) -> list[Alert]:
     failures = [e for e in events if e.event_id == 4625]
     successes = [e for e in events if e.event_id == 4624]
-    alerts = detect_brute_force(failures) + detect_success_after_failures(failures, successes)
+    alerts = (detect_brute_force(failures)
+              + detect_success_after_failures(failures, successes)
+              + detect_password_spraying(failures)
+              + detect_off_hours_logons(successes)
+              + detect_admin_group_changes(events)
+              + detect_log_cleared(events))
     alerts.sort(key=lambda a: a.time)
     return alerts
 
