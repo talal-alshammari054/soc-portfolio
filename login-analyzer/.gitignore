@@ -1,5 +1,10 @@
 .venv/
 .idea/
 __pycache__/
-# التقرير فيه أسماء مستخدمين وعناوين حقيقية من جهازك - لا ترفعه على GitHub
+
+# Reports and exports can contain real usernames, hostnames and IP addresses
+# from this machine. They are written to output/ and must never be committed.
+output/
 login_events_report.csv
+*live*.json
+*live*.csv
