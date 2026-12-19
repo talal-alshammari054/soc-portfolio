@@ -7,16 +7,16 @@
   },
   "summary": {
     "events": 35,
-    "alerts": 14,
+    "alerts": 16,
     "events_by_status": {
-      "normal": 21,
+      "normal": 17,
       "attention": 6,
-      "critical": 8
+      "critical": 12
     },
     "alerts_by_status": {
       "normal": 0,
       "attention": 3,
-      "critical": 11
+      "critical": 13
     }
   },
   "events": [
@@ -204,13 +204,13 @@
       "log": "Security",
       "name": "Process created",
       "category": "process",
-      "status": "normal",
+      "status": "critical",
       "time": "2026-12-17T02:16:30+03:00",
       "user": "noura",
       "domain": "WS-01",
       "process": "C:\\Windows\\System32\\net.exe",
       "process_name": "net.exe",
-      "command_line": "net user svc_backup Winter2026! /add",
+      "command_line": "net user svc_backup ******** /add",
       "decoded_command": "",
       "parent": "C:\\Windows\\System32\\cmd.exe",
       "parent_name": "cmd.exe",
@@ -220,7 +220,9 @@
       "integrity": "High",
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
-      "alert_ids": []
+      "alert_ids": [
+        3
+      ]
     },
     {
       "id": 8,
@@ -228,7 +230,7 @@
       "log": "Security",
       "name": "Process created",
       "category": "process",
-      "status": "normal",
+      "status": "critical",
       "time": "2026-12-17T02:17:10+03:00",
       "user": "noura",
       "domain": "WS-01",
@@ -244,7 +246,9 @@
       "integrity": "High",
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
-      "alert_ids": []
+      "alert_ids": [
+        3
+      ]
     },
     {
       "id": 9,
@@ -252,7 +256,7 @@
       "log": "Security",
       "name": "Process created",
       "category": "process",
-      "status": "normal",
+      "status": "critical",
       "time": "2026-12-17T02:18:00+03:00",
       "user": "noura",
       "domain": "WS-01",
@@ -268,7 +272,9 @@
       "integrity": "High",
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
-      "alert_ids": []
+      "alert_ids": [
+        3
+      ]
     },
     {
       "id": 10,
@@ -293,7 +299,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        3
+        4
       ]
     },
     {
@@ -319,7 +325,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        4
+        5
       ]
     },
     {
@@ -345,7 +351,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        5
+        6
       ]
     },
     {
@@ -587,9 +593,9 @@
       "elevation": "",
       "hashes": "SHA256=DB4C9A2266172025CED5BC6DA6175A6027C7764907056A2A8EA7DD5FB36B7376",
       "alert_ids": [
-        6,
         7,
-        8
+        8,
+        9
       ]
     },
     {
@@ -615,8 +621,8 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        9,
-        10
+        10,
+        11
       ]
     },
     {
@@ -642,7 +648,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        11
+        12
       ]
     },
     {
@@ -668,7 +674,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        12
+        13
       ]
     },
     {
@@ -694,7 +700,7 @@
       "elevation": "Full token (UAC off or built-in Administrator)",
       "hashes": "",
       "alert_ids": [
-        13
+        14
       ]
     },
     {
@@ -744,7 +750,7 @@
       "elevation": "Limited (not elevated)",
       "hashes": "",
       "alert_ids": [
-        14
+        15
       ]
     },
     {
@@ -753,7 +759,7 @@
       "log": "Security",
       "name": "Process created",
       "category": "process",
-      "status": "normal",
+      "status": "critical",
       "time": "2026-12-17T11:20:00+03:00",
       "user": "khalid",
       "domain": "WS-01",
@@ -769,7 +775,9 @@
       "integrity": "High",
       "elevation": "Elevated (Run as administrator)",
       "hashes": "",
-      "alert_ids": []
+      "alert_ids": [
+        16
+      ]
     },
     {
       "id": 30,
@@ -984,6 +992,44 @@
     },
     {
       "id": 3,
+      "kind": "new_admin_account",
+      "severity": "CRITICAL",
+      "status": "critical",
+      "title": "New account made administrator: svc_backup",
+      "time": "2026-12-17T02:16:30+03:00",
+      "time_end": "2026-12-17T02:18:00+03:00",
+      "duration_seconds": 90,
+      "source": "",
+      "actor": "noura",
+      "users": [
+        "svc_backup"
+      ],
+      "count": 3,
+      "mitre": [
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "url": "https://attack.mitre.org/techniques/T1136/001/"
+        },
+        {
+          "id": "T1098.007",
+          "name": "Account Manipulation: Additional Local or Domain Groups",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        }
+      ],
+      "event_ids": [
+        7,
+        8,
+        9
+      ],
+      "details": [
+        "Created by noura at 2026-12-17 02:16:30: net user svc_backup ******** /add",
+        "Added to Administrators by noura at 2026-12-17 02:18:00 (1m 30s later): net localgroup administrators svc_backup /add",
+        "Parent: C:\\Windows\\System32\\cmd.exe"
+      ]
+    },
+    {
+      "id": 4,
       "kind": "lolbin",
       "severity": "HIGH",
       "status": "critical",
@@ -1016,7 +1062,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "kind": "suspicious_path",
       "severity": "MEDIUM",
       "status": "attention",
@@ -1049,7 +1095,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "kind": "shadow_copy_delete",
       "severity": "CRITICAL",
       "status": "critical",
@@ -1082,7 +1128,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "kind": "office_child_process",
       "severity": "CRITICAL",
       "status": "critical",
@@ -1121,7 +1167,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "kind": "encoded_powershell",
       "severity": "HIGH",
       "status": "critical",
@@ -1159,7 +1205,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 9,
       "kind": "powershell_download",
       "severity": "HIGH",
       "status": "critical",
@@ -1198,7 +1244,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 10,
       "kind": "encoded_powershell",
       "severity": "HIGH",
       "status": "critical",
@@ -1236,7 +1282,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "kind": "powershell_download",
       "severity": "HIGH",
       "status": "critical",
@@ -1275,7 +1321,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 12,
       "kind": "lolbin",
       "severity": "HIGH",
       "status": "critical",
@@ -1308,7 +1354,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "kind": "lolbin",
       "severity": "HIGH",
       "status": "critical",
@@ -1341,7 +1387,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 14,
       "kind": "lolbin",
       "severity": "HIGH",
       "status": "critical",
@@ -1374,7 +1420,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 15,
       "kind": "suspicious_path",
       "severity": "MEDIUM",
       "status": "attention",
@@ -1404,6 +1450,37 @@
         "Command line: \"C:\\Users\\ahmed\\Downloads\\ZoomInstallerFull.exe\"",
         "Parent: C:\\Windows\\explorer.exe",
         "Folder type: Downloads (any user can write here)"
+      ]
+    },
+    {
+      "id": 16,
+      "kind": "admin_group_add",
+      "severity": "HIGH",
+      "status": "critical",
+      "title": "Account added to Administrators: faisal",
+      "time": "2026-12-17T11:20:00+03:00",
+      "time_end": "2026-12-17T11:20:00+03:00",
+      "duration_seconds": 0,
+      "source": "",
+      "actor": "khalid",
+      "users": [
+        "faisal"
+      ],
+      "count": 1,
+      "mitre": [
+        {
+          "id": "T1098.007",
+          "name": "Account Manipulation: Additional Local or Domain Groups",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        }
+      ],
+      "event_ids": [
+        29
+      ],
+      "details": [
+        "2026-12-17 11:20:00  WS-01\\khalid  (Security 4688)",
+        "Command line: net localgroup administrators faisal /add",
+        "Parent: C:\\Windows\\explorer.exe"
       ]
     }
   ]

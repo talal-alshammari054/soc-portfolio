@@ -20,6 +20,9 @@ Detections (MITRE ATT&CK):
   Burst of discovery commands (whoami, net user,
     net localgroup, ipconfig /all...) ............. T1033 / T1087.001 / T1069.001 / T1016 ...
   Shadow copies / backups deleted ................. T1490
+  Account created with "net user /add" ............ T1136.001 (.002 with /domain)
+  Account added to Administrators ................. T1098.007
+  New account made administrator (within 30 min) .. T1136.001 + T1098.007
 
 Usage:
   python process_analyzer.py            # live logs (needs Administrator)
@@ -29,7 +32,9 @@ Usage:
     live data -> output/live_results.json             (git-ignored, never published)
 
 Privacy: command lines from a real machine can contain usernames, paths, server
-names and sometimes passwords. Live results only ever go to output/.
+names and sometimes passwords. Live results only ever go to output/. The one password
+the tool knows how to spot ("net user NAME PASSWORD /add") is replaced with ******** in
+every report, but other secrets in command lines are not hidden.
 """
 
 import argparse
@@ -58,6 +63,7 @@ except ImportError:  # not Windows
 RECON_MIN_COMMANDS = 3                    # different discovery commands by one user...
 RECON_WINDOW = timedelta(minutes=5)       # ...within this time window
 DUPLICATE_WINDOW = timedelta(seconds=2)   # same process seen in Security and Sysmon
+NEW_ADMIN_WINDOW = timedelta(minutes=30)  # account created -> added to Administrators
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -114,6 +120,9 @@ MITRE_TECHNIQUES = {
     "T1082": "System Information Discovery",
     "T1482": "Domain Trust Discovery",
     "T1490": "Inhibit System Recovery",
+    "T1098.007": "Account Manipulation: Additional Local or Domain Groups",
+    "T1136.001": "Create Account: Local Account",
+    "T1136.002": "Create Account: Domain Account",
 }
 
 # TokenElevationType in 4688 - was the process started "as administrator"?
@@ -182,6 +191,17 @@ NET_DISCOVERY = {
     "group": "T1069.002", "share": "T1135", "accounts": "T1201",
 }
 NET_CHANGES = ("/add", "/delete", "/del", "/active")   # these change things, not discovery
+
+# "net user NAME [PASSWORD] /add" creates an account. Group 1 = name, group 2 = password (if any).
+NET_USER_ADD_RE = re.compile(
+    r'\bnet1?(?:\.exe)?"?\s+user\s+("[^"]+"|[^\s/]+)(?:\s+(?!/)("[^"]*"|\S+))?[^\n]*?/add\b', re.I)
+# "net localgroup GROUP MEMBER /add" adds a member. Group 1 = group, group 2 = member.
+NET_GROUP_ADD_RE = re.compile(
+    r'\bnet1?(?:\.exe)?"?\s+localgroup\s+("[^"]+"|\S+)\s+("[^"]+"|[^\s/]+)\s+/add\b', re.I)
+NET_USER_ENABLE_RE = re.compile(
+    r'\bnet1?(?:\.exe)?"?\s+user\s+("[^"]+"|[^\s/]+)\s+/active:yes\b', re.I)
+# The local Administrators group (the second name is the Arabic Windows name)
+ADMIN_GROUP_NAMES = {"administrators", "المسؤولون"}
 
 # Deleting shadow copies or backups so the victim cannot restore (ransomware step)
 RECOVERY_KILLERS = [
@@ -471,6 +491,9 @@ def decode_powershell(payload: str) -> str:
 
 
 def enrich(ev: ProcessEvent) -> None:
+    # Passwords typed in "net user NAME PASSWORD /add" are hidden once, here, so they never
+    # reach the screen, the CSV or the JSON (the detections only need the name).
+    ev.command_line = redact_secrets(ev.command_line)
     if ev.exe in POWERSHELL:
         payload = encoded_payload(ev.command_line)
         if payload:
@@ -483,6 +506,14 @@ def enrich(ev: ProcessEvent) -> None:
 def shorten(text: str, limit: int = 150) -> str:
     text = " ".join(text.split())
     return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
+def redact_secrets(command_line: str) -> str:
+    """Hide the password in "net user NAME PASSWORD /add" - reports get shared and screenshotted."""
+    match = NET_USER_ADD_RE.search(command_line)
+    if match and match.group(2) and match.group(2) != "*":
+        return command_line[:match.start(2)] + "********" + command_line[match.end(2):]
+    return command_line
 
 
 def first_url_host(text: str) -> str:
@@ -652,8 +683,96 @@ def detect_recovery_deletion(events: list[ProcessEvent]) -> list[Alert]:
     return alerts
 
 
+def account_name(raw: str) -> str:
+    """'"WS-01\\bob"' -> 'bob' (the name as typed, without quotes or a domain prefix)."""
+    return raw.strip('"').split("\\")[-1]
+
+
+def detect_account_changes(events: list[ProcessEvent]) -> list[Alert]:
+    """Accounts created or made administrator from the command line.
+
+    A brand-new account that becomes an administrator within minutes is the classic
+    "leave a back door" move, so it is one CRITICAL alert instead of two small ones.
+    """
+    creations, admin_adds, enables = [], [], []   # (event, account name as typed)
+    for ev in events:
+        if ev.exe not in ("net.exe", "net1.exe"):
+            continue
+        if match := NET_USER_ADD_RE.search(ev.command_line):
+            creations.append((ev, account_name(match.group(1))))
+        elif match := NET_GROUP_ADD_RE.search(ev.command_line):
+            if account_name(match.group(1)).lower() in ADMIN_GROUP_NAMES:
+                admin_adds.append((ev, account_name(match.group(2))))
+        elif match := NET_USER_ENABLE_RE.search(ev.command_line):
+            enables.append((ev, account_name(match.group(1))))
+
+    def create_technique(ev: ProcessEvent) -> str:
+        return "T1136.002" if "/domain" in ev.command_line.lower() else "T1136.001"
+
+    alerts, matched = [], set()
+    for add, member in admin_adds:
+        creation = next((c for c, name in creations if name.lower() == member.lower()
+                         and timedelta(0) <= add.time - c.time <= NEW_ADMIN_WINDOW), None)
+        if creation:
+            matched.add(id(creation))
+            enabled = [e for e, name in enables if name.lower() == member.lower()
+                       and creation.time <= e.time <= add.time]
+            alerts.append(Alert(
+                kind="new_admin_account",
+                severity="CRITICAL",
+                title=f"New account made administrator: {member}",
+                mitre=[create_technique(creation), "T1098.007"],
+                events=[creation, *enabled, add],
+                actor=add.user,
+                users=[member],
+                details=[
+                    f"Created by {creation.user} at {fmt(creation.time)}: "
+                    f"{shorten(creation.command_line, 100)}",
+                    f"Added to Administrators by {add.user} at {fmt(add.time)} "
+                    f"({format_duration(add.time - creation.time)} later): "
+                    f"{shorten(add.command_line, 100)}",
+                    f"Parent: {add.parent_image or 'unknown'}",
+                ],
+            ))
+        else:
+            alerts.append(Alert(
+                kind="admin_group_add",
+                severity="HIGH",
+                title=f"Account added to Administrators: {member}",
+                mitre=["T1098.007"],
+                events=[add],
+                actor=add.user,
+                users=[member],
+                details=[
+                    f"{fmt(add.time)}  {add.domain}\\{add.user}  ({add.log} {add.event_id})",
+                    f"Command line: {shorten(add.command_line)}",
+                    f"Parent: {add.parent_image or 'unknown'}",
+                ],
+            ))
+
+    for creation, name in creations:
+        if id(creation) not in matched:
+            alerts.append(Alert(
+                kind="account_created",
+                severity="MEDIUM",
+                title=f"Account created from the command line: {name}",
+                mitre=[create_technique(creation)],
+                events=[creation],
+                actor=creation.user,
+                users=[name],
+                details=[
+                    f"{fmt(creation.time)}  {creation.domain}\\{creation.user}  "
+                    f"({creation.log} {creation.event_id})",
+                    f"Command line: {shorten(creation.command_line)}",
+                    f"Parent: {creation.parent_image or 'unknown'}",
+                ],
+            ))
+    return alerts
+
+
 def run_detections(events: list[ProcessEvent]) -> list[Alert]:
     alerts = (detect_recon_burst(events)
+              + detect_account_changes(events)
               + detect_office_child(events)
               + detect_encoded_powershell(events)
               + detect_powershell_download(events)
