@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة مراقبة تسجيل الدخول · بيانات تجريبية</title>
+  <meta name="description" content="لوحة تشرح أحداث تسجيل الدخول في ويندوز بكلام بسيط. كل البيانات وهمية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js from a CDN: no build step needed -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="wrap">
+      <h1>🛡️ لوحة مراقبة تسجيل الدخول</h1>
+      <p class="lead">وش صار على جهاز في يوم واحد: مين دخل، ومين حاول وفشل، ووش تغيّر في الحسابات. وكل شي مشروح بكلام بسيط.</p>
+      <p class="demo-note">⚠️ كل البيانات هنا <strong>وهمية</strong> للتجربة. الأسماء والأجهزة والعناوين مو حقيقية.</p>
+      <p class="period" id="period"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-label="ملخص سريع">
+      <div class="tiles" id="tiles"></div>
+      <div class="chart-card">
+        <h2>توزيع الحالات</h2>
+        <div class="chart-box">
+          <canvas id="statusChart" role="img" aria-label="رسم بياني لعدد البطاقات حسب الحالة"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="الفلاتر">
+      <div class="chips" role="group" aria-label="فلتر الحالة" id="statusFilter">
+        <button type="button" class="chip" data-status="all" aria-pressed="true">الكل</button>
+        <button type="button" class="chip" data-status="critical" aria-pressed="false">🔴 خطير</button>
+        <button type="button" class="chip" data-status="attention" aria-pressed="false">🟡 يحتاج انتباه</button>
+        <button type="button" class="chip" data-status="normal" aria-pressed="false">🟢 طبيعي</button>
+      </div>
+      <label class="select-label">
+        نوع الحدث
+        <select id="typeFilter"></select>
+      </label>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </section>
+
+    <div id="cards"></div>
+    <p class="error" id="error" hidden></p>
+  </main>
+
+  <footer class="wrap footer">
+    مشروع تعليمي: <bdi>login-analyzer</bdi> · كل البيانات وهمية
+  </footer>
+</body>
+</html>
