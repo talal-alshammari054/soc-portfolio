@@ -1,0 +1,27 @@
+# Applies to every project in this repo (each project may add its own .gitignore)
+
+# Python / IDE
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# Reports and exports from the real machine can contain real usernames,
+# hostnames and IP addresses. They go to <project>/output/ and must never be committed.
+output/
+*live*.json
+*live*.csv
+login_events_report.csv
+
+# Raw logs and captures from real machines
+*.evtx
+*.pcap
+*.pcapng
+
+# Secrets and OS files
+.env
+*.log
+Thumbs.db
+.DS_Store
