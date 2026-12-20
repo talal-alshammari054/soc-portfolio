@@ -48,7 +48,8 @@ Status is always `normal` / `attention` / `critical`. Severity is `CRITICAL` / `
 
 ## Exception: soc-grc-platform only
 These rules override the ones above **only inside `soc-grc-platform/`**. Every other project keeps the rules above unchanged.
-- External libraries are allowed: Flask, anthropic, python-dotenv, fpdf2 and uharfbuzz (plus their dependencies). Versions are pinned in `soc-grc-platform/requirements.txt`, and a virtual environment (`.venv/`, never committed) is used.
+- External libraries are allowed: Flask, python-dotenv, fpdf2 and uharfbuzz (plus their dependencies). Versions are pinned in `soc-grc-platform/requirements.txt`, and a virtual environment (`.venv/`, never committed) is used.
 - The README is bilingual (Arabic + English) and may use its own sections instead of the login-analyzer layout.
-- Secrets (`SECRET_KEY`, `ANTHROPIC_API_KEY`, demo passwords) come from environment variables only; `.env.example` holds dummy values. The SQLite database is never committed; `seed.py` creates it and runs only when `APP_ENV=development`.
+- No AI and no external API calls: the SOC <-> GRC translation uses fixed templates and rules only.
+- Secrets (`SECRET_KEY`, demo passwords) come from environment variables only; `.env.example` holds dummy values. The SQLite database is never committed; `seed.py` creates it and runs only when `APP_ENV=development`.
 - All data rules above still apply: fictional users, RFC 5737 IPs only, no real-machine data.

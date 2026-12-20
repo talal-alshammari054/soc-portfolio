@@ -127,3 +127,8 @@ textarea { width: 100%; padding: .55rem .7rem; font: inherit; border: 1px solid 
 .risk-table td { min-width: 6rem; }
 .risk-form { display: grid; gap: .35rem; min-width: 16rem; }
 a.btn-outline { text-decoration: none; display: inline-block; }
+
+/* Phase 4: side-by-side translations */
+.pane { border: 1px solid var(--border); border-radius: 8px; padding: .5rem .9rem; }
+.pane h3 { margin-top: .25rem; }
+.side-by-side.reverse > .pane:first-child { order: 2; }

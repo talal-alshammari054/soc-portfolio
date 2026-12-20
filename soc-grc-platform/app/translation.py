@@ -1,12 +1,14 @@
 """Rule-based translation between SOC (technical) and GRC (business) language.
 
+Fixed templates and rules only: no AI and no external calls.
+
 SOC -> GRC: an incident becomes plain text (what happened, why it matters,
             what to do), mapped to a control, with a business severity and the
             same incident ID.
-GRC -> SOC: a plain-language request becomes concrete technical steps.
+GRC -> SOC: a plain-language request becomes numbered technical steps.
 
-These fixed templates always work. Phase 4 adds an optional AI layer on top
-and falls back to these templates when there is no API key or on any error.
+Incident translations are built once, when the incident is created, and
+stored in the database (see build_incident_translations).
 """
 import json
 from functools import lru_cache
@@ -247,22 +249,131 @@ def request_to_technical(request_type, incident=None, note=""):
     entry = REQUEST_TYPES.get(request_type)
     if entry is None:
         raise ValueError(f"Unknown request type: {request_type}")
-    incident = incident or {}
-
-    def joined(values):
-        values = [v for v in values or [] if v]
-        return ", ".join(values) if values else "(not specified)"
-
-    values = {
-        "id": incident.get("id", "-"),
-        "users": joined(incident.get("users")),
-        "ips": joined(incident.get("ips")),
-        "hosts": joined(incident.get("hosts")),
-        "start": (incident.get("first_seen") or "?")[:19].replace("T", " "),
-        "end": (incident.get("last_seen") or "?")[:19].replace("T", " "),
-        "note": " ".join(note.split())[:500],
-    }
+    values = _scope(incident or {})
+    values["note"] = " ".join(note.split())[:500]
     steps = [step.format(**values) for step in entry["technical"]]
     if note and request_type != "other":
         steps.append(f"GRC note: \"{values['note']}\".")
     return "\n".join(f"{n}. {s}" for n, s in enumerate(steps, start=1))
+
+
+# ---------------------------------------------------------------------------
+# Stored incident translations (built once when the incident is created)
+# ---------------------------------------------------------------------------
+ENGINE = "rules-v1"
+
+# Technical response steps for the SOC team, per alert kind.
+SOC_STEPS = {
+    "brute_force": [
+        "Block source IP(s) {ips} on the perimeter firewall and VPN gateway.",
+        "Confirm the account lockout policy (5 attempts / 10 minutes) is applied on {hosts}.",
+        "Search for any successful logon (Event ID 4624) from {ips} after {start}.",
+    ],
+    "success_after_failures": [
+        "Treat {users} as compromised: force a password reset and revoke active sessions.",
+        "Review everything {users} did after the successful logon on {hosts}.",
+    ],
+    "password_spraying": [
+        "Block source IP(s) {ips}.",
+        "Check every targeted account ({users}) for a successful logon in the same window.",
+        "Enforce MFA and the password policy for the targeted accounts.",
+    ],
+    "off_hours_logon": [
+        "Confirm with the owner of {users} that the logon at {start} was expected.",
+        "Review the session activity on {hosts} (processes, file access, new accounts).",
+    ],
+    "unusual_location": [
+        "Confirm with {users} whether a logon from {location} ({ips}) is expected.",
+        "If it is not: reset the password, revoke sessions, and enforce MFA or a geo restriction.",
+    ],
+    "admin_group_add": [
+        "Find the approved change request for adding {users} to Administrators.",
+        "If there is none, remove the membership and review who made the change.",
+    ],
+    "new_admin_account": [
+        "Disable {users} immediately until the account is approved.",
+        "Identify who created the account and review that account's recent activity.",
+    ],
+    "log_cleared": [
+        "Collect the forwarded or central copies of the cleared log to cover the gap.",
+        "Investigate the account that cleared the log and secure log forwarding.",
+    ],
+}
+GENERIC_STEPS = ["Review the related events for accounts {users} and IPs {ips}."]
+CLOSING_STEP = "Record the findings and actions in incident #{id}."
+
+
+def _scope(incident):
+    def joined(values):
+        values = [v for v in values or [] if v]
+        return ", ".join(values) if values else "(not specified)"
+    return {
+        "id": incident.get("id", "-"),
+        "users": joined(incident.get("users")),
+        "ips": joined(incident.get("ips")),
+        "hosts": joined(incident.get("hosts")),
+        "location": incident.get("location") or "an unknown location",
+        "start": (incident.get("first_seen") or "?")[:19].replace("T", " "),
+        "end": (incident.get("last_seen") or "?")[:19].replace("T", " "),
+    }
+
+
+def incident_kinds(incident):
+    """Lead kind first, then the other alert kinds in their stored order."""
+    kinds = [incident["kind"]]
+    for kind in incident.get("alert_kinds", []):
+        if kind not in kinds:
+            kinds.append(kind)
+    return kinds
+
+
+def technical_description(incident, alerts):
+    """One technical paragraph for SOC: what fired, where, when, how bad."""
+    scope = _scope(incident)
+    kinds = incident_kinds(incident)
+    techniques = []
+    for alert in alerts:
+        for m in alert.get("mitre", []):
+            tid = m["id"] if isinstance(m, dict) else m
+            if tid not in techniques:
+                techniques.append(tid)
+    source = incident.get("source_ip") or "(no source IP)"
+    if incident.get("location"):
+        source += f" [{incident['location']}]"
+    lines = [
+        f"Incident #{scope['id']}: {' + '.join(kinds)}.",
+        f"Source: {source}. Accounts: {scope['users']}. Hosts: {scope['hosts']}.",
+        f"Window: {scope['start']} -> {scope['end']} (log local time). "
+        f"{incident.get('event_count', 0)} events, {len(alerts)} alerts.",
+        f"Priority {incident.get('priority', 0)}/100 ({incident.get('priority_level', '?')}), "
+        f"severity {incident.get('severity', '?')}.",
+    ]
+    if techniques:
+        lines.append(f"MITRE ATT&CK: {', '.join(techniques)}.")
+    return "\n".join(lines)
+
+
+def soc_steps(incident):
+    """Numbered technical steps for SOC, lead alert kind first, no duplicates."""
+    scope = _scope(incident)
+    steps = []
+    for kind in incident_kinds(incident):
+        for step in SOC_STEPS.get(kind, GENERIC_STEPS):
+            text = step.format(**scope)
+            if text not in steps:
+                steps.append(text)
+    steps.append(CLOSING_STEP.format(**scope))
+    return "\n".join(f"{n}. {s}" for n, s in enumerate(steps, start=1))
+
+
+def build_incident_translations(incident, alerts):
+    """Everything stored for an incident: technical text, SOC steps, and the
+    plain-language GRC view in every UI language. `incident` needs an id."""
+    business = {lang: incident_to_business(incident, lang) for lang in LANGS}
+    return {
+        "engine": ENGINE,
+        "technical_description": technical_description(incident, alerts),
+        "soc_steps": soc_steps(incident),
+        "control_ids": business["ar"]["control_ids"],
+        "business": business,
+    }

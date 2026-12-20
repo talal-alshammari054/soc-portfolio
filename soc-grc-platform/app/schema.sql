@@ -39,7 +39,13 @@ CREATE TABLE IF NOT EXISTS incidents (
     alert_count     INTEGER NOT NULL,
     event_count     INTEGER NOT NULL,
     status          TEXT    NOT NULL DEFAULT 'open',
-    created_at      TEXT    NOT NULL DEFAULT (datetime('now'))
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    -- Phase 4: stored rule-based translations (see app/translation.py)
+    technical_description TEXT NOT NULL DEFAULT '',
+    soc_steps             TEXT NOT NULL DEFAULT '',
+    control_ids           TEXT NOT NULL DEFAULT '[]',
+    translation_engine    TEXT NOT NULL DEFAULT '',
+    translated_at         TEXT
 );
 
 CREATE TABLE IF NOT EXISTS alerts (
@@ -88,7 +94,9 @@ CREATE TABLE IF NOT EXISTS tasks (
     created_by      INTEGER REFERENCES users(id),
     created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_by      INTEGER REFERENCES users(id),
-    updated_at      TEXT
+    updated_at      TEXT,
+    request_type    TEXT    NOT NULL DEFAULT 'other',
+    translation_source TEXT NOT NULL DEFAULT 'rules'
 );
 
 CREATE INDEX IF NOT EXISTS idx_incidents_priority ON incidents(priority DESC, id DESC);
@@ -122,3 +130,16 @@ CREATE TABLE IF NOT EXISTS incident_notes (
 
 CREATE INDEX IF NOT EXISTS idx_risks_status ON risks(status, id);
 CREATE INDEX IF NOT EXISTS idx_notes_incident ON incident_notes(incident_id, id);
+
+-- Phase 4: plain-language GRC view of each incident, one row per UI language.
+CREATE TABLE IF NOT EXISTS incident_business (
+    incident_id     INTEGER NOT NULL REFERENCES incidents(id) ON DELETE CASCADE,
+    lang            TEXT    NOT NULL CHECK (lang IN ('ar', 'en')),
+    summary         TEXT    NOT NULL,
+    why             TEXT    NOT NULL,
+    action          TEXT    NOT NULL,
+    severity_label  TEXT    NOT NULL,
+    related         TEXT    NOT NULL DEFAULT '[]',
+    controls        TEXT    NOT NULL DEFAULT '[]',
+    PRIMARY KEY (incident_id, lang)
+);

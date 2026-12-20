@@ -15,21 +15,36 @@ def connect(path):
     return conn
 
 
+# Bump when a migration step is added; stored in PRAGMA user_version.
+SCHEMA_VERSION = 4
+
 # Columns added after a table was first released: (table, column, definition).
 # CREATE TABLE IF NOT EXISTS does not add them to an existing database.
 ADDED_COLUMNS = (
-    ("tasks", "request_type", "TEXT NOT NULL DEFAULT 'other'"),
-    ("tasks", "translation_source", "TEXT NOT NULL DEFAULT 'rules'"),
+    ("tasks", "request_type", "TEXT NOT NULL DEFAULT 'other'"),           # Phase 3
+    ("tasks", "translation_source", "TEXT NOT NULL DEFAULT 'rules'"),     # Phase 3
+    ("incidents", "technical_description", "TEXT NOT NULL DEFAULT ''"),   # Phase 4
+    ("incidents", "soc_steps", "TEXT NOT NULL DEFAULT ''"),               # Phase 4
+    ("incidents", "control_ids", "TEXT NOT NULL DEFAULT '[]'"),           # Phase 4
+    ("incidents", "translation_engine", "TEXT NOT NULL DEFAULT ''"),      # Phase 4
+    ("incidents", "translated_at", "TEXT"),                               # Phase 4
 )
 
 
 def create_schema(conn):
-    """Idempotent: every statement uses IF NOT EXISTS, and missing columns are added."""
+    """Create or upgrade the database in place. Safe to run on every start:
+    tables use IF NOT EXISTS, missing columns are added, and incidents saved
+    before Phase 4 get their stored translations. No existing data is removed."""
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     for table, column, definition in ADDED_COLUMNS:
         existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
         if column not in existing:
             conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+    conn.commit()
+
+    from .incidents import backfill_translations  # local import: incidents uses no db code
+    backfill_translations(conn)
+    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
     conn.commit()
 
 

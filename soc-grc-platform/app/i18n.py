@@ -206,6 +206,17 @@ TEXTS.update({
     "manual": {"ar": "يدوي", "en": "Manual"},
 })
 
+TEXTS.update({
+    # Phase 4: stored translations shown side by side
+    "translation_title": {"ar": "الحادثة بلغتين (نفس رقم المرجع)", "en": "The incident in both languages (same reference ID)"},
+    "tech_view": {"ar": "الوصف التقني (SOC)", "en": "Technical description (SOC)"},
+    "business_view": {"ar": "الشرح بلغة واضحة (GRC)", "en": "Plain-language explanation (GRC)"},
+    "soc_steps": {"ar": "الخطوات التقنية المقترحة", "en": "Suggested technical steps"},
+    "translation_engine": {"ar": "أُنشئت بالقوالب الثابتة عند إنشاء الحادثة", "en": "Generated from fixed templates when the incident was created"},
+    "translation_missing": {"ar": "لا توجد ترجمة محفوظة لهذه الحادثة.", "en": "No stored translation for this incident."},
+    "reference_id": {"ar": "رقم المرجع", "en": "Reference ID"},
+})
+
 bp = Blueprint("i18n", __name__)
 
 

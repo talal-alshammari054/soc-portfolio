@@ -17,6 +17,9 @@
 {% if not cards %}<p class="card muted">{{ t('no_incidents') }}</p>{% endif %}
 {% for card in cards %}
 {% set b = card.business %}
+{% if not b %}
+<article class="card"><strong>{{ t('incident') }} #{{ card.incident.id }}</strong> <span class="muted">{{ t('translation_missing') }}</span></article>
+{% else %}
 <article class="card {{ sev_class(b.severity) }}">
   <div class="incident-title">
     <strong>{{ b.summary }}</strong>
@@ -27,5 +30,6 @@
   {% if b.related %}<p class="muted small">{{ t('related_findings') }}: {{ b.related|join('، ' if lang == 'ar' else ', ') }}</p>{% endif %}
   <a class="btn-outline" href="{{ url_for('grc.incident', incident_id=card.incident.id) }}">{{ t('open_incident') }} #{{ card.incident.id }}</a>
 </article>
+{% endif %}
 {% endfor %}
 {% endblock %}

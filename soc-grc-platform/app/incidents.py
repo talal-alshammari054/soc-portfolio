@@ -1,8 +1,11 @@
 """Store and read analysis results (incidents, alerts, timelines, tasks)."""
 import json
 
+from .translation import build_incident_translations
+
 TASK_STATUSES = ("open", "in_progress", "done")
-JSON_COLUMNS = ("users", "ips", "hosts", "priority_factors", "mitre", "details", "alert_kinds")
+JSON_COLUMNS = ("users", "ips", "hosts", "priority_factors", "mitre", "details", "alert_kinds",
+                "control_ids", "related", "controls")
 
 
 def _row(row):
@@ -52,6 +55,14 @@ def save_analysis(conn, user_id, filename, fmt, skipped, analysis):
                   _dump(a["users"]), a["count"], a["first_seen"], a["last_seen"],
                   _dump(a["mitre"]), _dump(a["details"])) for a in inc["alerts"]],
             )
+            # Build and store the translations now, so display never recomputes them.
+            kinds = []
+            for a in inc["alerts"]:
+                if a["kind"] not in kinds:
+                    kinds.append(a["kind"])
+            save_translations(conn, incident_id, build_incident_translations(
+                dict(inc, id=incident_id, alert_count=len(inc["alerts"]), alert_kinds=kinds),
+                inc["alerts"]))
             conn.executemany(
                 "INSERT INTO incident_events (incident_id, seq, time, event_id, event_name, user,"
                 " source_ip, host, logon_type, logon_type_name, failure_reason, status, location,"
@@ -62,6 +73,48 @@ def save_analysis(conn, user_id, filename, fmt, skipped, analysis):
                  for seq, e in enumerate(inc["timeline"], start=1)],
             )
     return upload_id, incident_ids
+
+
+def save_translations(conn, incident_id, bundle):
+    """Store one incident's translations (caller commits)."""
+    conn.execute(
+        "UPDATE incidents SET technical_description = ?, soc_steps = ?, control_ids = ?,"
+        " translation_engine = ?, translated_at = datetime('now') WHERE id = ?",
+        (bundle["technical_description"], bundle["soc_steps"], _dump(bundle["control_ids"]),
+         bundle["engine"], incident_id),
+    )
+    conn.execute("DELETE FROM incident_business WHERE incident_id = ?", (incident_id,))
+    conn.executemany(
+        "INSERT INTO incident_business (incident_id, lang, summary, why, action, severity_label,"
+        " related, controls) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        [(incident_id, lang, b["summary"], b["why"], b["action"], b["severity_label"],
+          _dump(b["related"]), _dump(b["controls"])) for lang, b in bundle["business"].items()],
+    )
+
+
+def backfill_translations(conn):
+    """Migration: translate incidents saved before translations were stored.
+    Uses only the incident record and its alerts. Returns how many were filled."""
+    ids = [row[0] for row in conn.execute(
+        "SELECT id FROM incidents WHERE translated_at IS NULL ORDER BY id")]
+    with conn:
+        for incident_id in ids:
+            incident = get_incident(conn, incident_id)
+            save_translations(conn, incident_id,
+                              build_incident_translations(incident, incident["alerts"]))
+    return len(ids)
+
+
+def business_views(conn, incident_ids, lang):
+    """incident id -> stored plain-language view in `lang` (missing ids are absent)."""
+    if not incident_ids:
+        return {}
+    marks = ",".join("?" * len(incident_ids))
+    rows = conn.execute(
+        f"SELECT b.*, i.priority_level AS severity, i.control_ids FROM incident_business b"
+        f" JOIN incidents i ON i.id = b.incident_id"
+        f" WHERE b.lang = ? AND b.incident_id IN ({marks})", (lang, *incident_ids))
+    return {row["incident_id"]: _row(row) for row in rows}
 
 
 def alert_kinds(conn, incident_ids):

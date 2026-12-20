@@ -7,4 +7,3 @@ click==8.5.1
 MarkupSafe==3.0.4
 blinker==1.9.0
 python-dotenv==1.2.4
-anthropic==2.23.0

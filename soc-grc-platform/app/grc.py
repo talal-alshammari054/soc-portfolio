@@ -7,8 +7,7 @@ from .auth import role_required
 from .db import get_db
 from .i18n import current_lang, translate
 from .translation import (
-    REQUEST_TYPES, all_controls, control_name, incident_to_business, request_label,
-    request_to_technical,
+    REQUEST_TYPES, all_controls, control_name, request_label, request_to_technical,
 )
 
 bp = Blueprint("grc", __name__, url_prefix="/grc")
@@ -34,7 +33,8 @@ def dashboard():
     conn = get_db()
     lang = current_lang()
     incidents = store.list_incidents(conn)
-    cards = [{"incident": inc, "business": incident_to_business(inc, lang)} for inc in incidents]
+    views = store.business_views(conn, [inc["id"] for inc in incidents], lang)
+    cards = [{"incident": inc, "business": views.get(inc["id"])} for inc in incidents]
     return render_template(
         "grc/dashboard.html",
         cards=cards,
@@ -48,7 +48,7 @@ def dashboard():
 def incident(incident_id):
     inc = _incident_or_404(incident_id)
     lang = current_lang()
-    business = incident_to_business(inc, lang)
+    business = store.business_views(get_db(), [incident_id], lang).get(incident_id)
     return render_template(
         "grc/incident.html",
         incident=inc,

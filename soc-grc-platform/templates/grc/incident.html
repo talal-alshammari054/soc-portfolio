@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 {% from "grc/_macros.html" import sev_class, sev_badge, request_card, risk_fields with context %}
+{% from "_translation.html" import side_by_side with context %}
 {% block title %}{{ t('incident') }} #{{ incident.id }}{% endblock %}
 {% block content %}
 <p><a href="{{ url_for('grc.dashboard') }}">← {{ t('back') }}</a></p>
 
+{% if not business %}
+<section class="card"><h1>{{ t('incident') }} #{{ incident.id }}</h1><p class="muted">{{ t('translation_missing') }}</p></section>
+{% else %}
 <section class="card {{ sev_class(business.severity) }}">
   <h1>{{ t('incident') }} #{{ incident.id }}</h1>
   <p>{{ sev_badge(business.severity) }}</p>
@@ -38,6 +42,8 @@
   {% endfor %}
   <p class="muted small">{{ t('controls_note') }}</p>
 </section>
+
+{{ side_by_side(incident, business, business_first=True) }}
 
 <section class="card">
   <h2>{{ t('requests_title') }}</h2>
@@ -90,4 +96,5 @@
     </form>
   </details>
 </section>
+{% endif %}
 {% endblock %}

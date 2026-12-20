@@ -8,7 +8,7 @@ from . import incidents as store
 from .auth import role_required
 from .db import get_db
 from .detection import analyze
-from .i18n import translate
+from .i18n import current_lang, translate
 from .log_parsers import ALLOWED_EXTENSIONS, LogParseError, parse_upload
 
 bp = Blueprint("soc", __name__, url_prefix="/soc")
@@ -70,7 +70,8 @@ def incident(incident_id):
     data = store.get_incident(get_db(), incident_id)
     if data is None:
         abort(404)
-    return render_template("soc/incident.html", incident=data,
+    business = store.business_views(get_db(), [incident_id], current_lang()).get(incident_id)
+    return render_template("soc/incident.html", incident=data, business=business,
                            task_statuses=store.TASK_STATUSES)
 
 

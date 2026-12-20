@@ -1,0 +1,23 @@
+{# Original (technical) and translated (plain-language) text side by side. #}
+{% macro side_by_side(incident, business, business_first=False) -%}
+<section class="card">
+  <h2>{{ t('translation_title') }} · {{ t('reference_id') }} #{{ incident.id }}</h2>
+  {% if not business or not incident.technical_description %}
+    <p class="muted">{{ t('translation_missing') }}</p>
+  {% else %}
+  <div class="side-by-side {{ 'reverse' if business_first }}">
+    <div class="pane">
+      <h3>{{ t('tech_view') }}</h3>
+      <p class="pre" dir="ltr">{{ incident.technical_description }}</p>
+    </div>
+    <div class="pane">
+      <h3>{{ t('business_view') }}</h3>
+      <p>{{ business.summary }}</p>
+      <p><strong>{{ t('why_matters') }}</strong> {{ business.why }}</p>
+      <p><strong>{{ t('what_to_do') }}</strong> {{ business.action }}</p>
+    </div>
+  </div>
+  <p class="muted small">{{ t('translation_engine') }} ({{ incident.translation_engine }})</p>
+  {% endif %}
+</section>
+{%- endmacro %}

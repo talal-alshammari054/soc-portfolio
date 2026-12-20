@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "soc/_macros.html" import level_class, level_badge, task_card with context %}
+{% from "_translation.html" import side_by_side with context %}
 {% block title %}{{ t('incident') }} #{{ incident.id }}{% endblock %}
 {% block content %}
 <p><a href="{{ url_for('soc.dashboard') }}">← {{ t('back') }}</a></p>
@@ -19,6 +20,15 @@
     <dt>{{ t('last_seen') }}</dt><dd dir="ltr">{{ incident.last_seen|dt }}</dd>
   </dl>
 </section>
+
+{{ side_by_side(incident, business) }}
+
+{% if incident.soc_steps %}
+<section class="card">
+  <h2>{{ t('soc_steps') }}</h2>
+  <p class="pre" dir="ltr">{{ incident.soc_steps }}</p>
+</section>
+{% endif %}
 
 <section>
   <h2>{{ t('alerts') }} ({{ incident.alerts|length }})</h2>
