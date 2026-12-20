@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>واجهة الحوكمة والمخاطر والالتزام (GRC) · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/grc.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">الحوادث</a>
+      <a href="grc-risks.html">سجل المخاطر</a>
+      <a href="grc-requests.html">طلباتي لفريق SOC</a>
+      <a href="grc-report.html">التقرير</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/grc.html" lang="en">English</a>
+      
+        <span class="who">grc_officer · مسؤول GRC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<section class="card">
+  <h1>واجهة الحوكمة والمخاطر والالتزام (GRC)</h1>
+  <p class="muted">الحوادث الأمنية بلغة واضحة: ماذا حدث، ولماذا يهم، وما المطلوب، مع الضابط المرتبط بكل حادثة.</p>
+  <div class="stats">
+    <div class="stat"><span>5</span>الحوادث</div>
+    <div class="stat stat-critical"><span>2</span>حرجة</div>
+    <div class="stat stat-critical"><span>2</span>عالية</div>
+    <div class="stat stat-attention"><span>1</span>متوسطة</div>
+    <a class="stat" href="grc-risks.html"><span>3</span>مخاطر مفتوحة</a>
+  </div>
+</section>
+
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>الحادثة رقم #1: دخول ناجح إلى حساب (sara) بعد محاولات فاشلة متكررة، وتخالف ضابط إدارة الهوية والوصول. الخطورة: حرجة.</strong>
+    <span class="badge badge-critical">الخطورة: حرجة</span>
+  </div>
+  <p><strong>هل هو خطير؟ ولماذا؟</strong> قد تكون كلمة المرور خُمّنت وأن شخصاً غير مصرح له دخل فعلاً.</p>
+  <p><strong>ما المطلوب؟</strong> إيقاف الجلسة وتغيير كلمة المرور فوراً والتحقق من صاحب الحساب.</p>
+  <p class="muted small">ملاحظات مرتبطة: محاولات تخمين كلمة المرور، دخول من موقع غير معتاد، دخول في وقت غير معتاد</p>
+  <a class="btn-outline" href="grc-incident-1.html">فتح الحادثة #1</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>الحادثة رقم #5: محاولات دخول غير مصرح بها متكررة على 3 حسابات، وتخالف ضابط إدارة الهوية والوصول. الخطورة: حرجة.</strong>
+    <span class="badge badge-critical">الخطورة: حرجة</span>
+  </div>
+  <p><strong>هل هو خطير؟ ولماذا؟</strong> قد يعني أن شخصاً يحاول تخمين كلمة المرور للوصول إلى أنظمة الجهة.</p>
+  <p><strong>ما المطلوب؟</strong> تفعيل التحقق متعدد العوامل، وقفل الحساب بعد 5 محاولات فاشلة، وحظر المصدر.</p>
+  
+  <a class="btn-outline" href="grc-incident-5.html">فتح الحادثة #5</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>الحادثة رقم #4: محاولات دخول على 6 حسابات من مصدر واحد، وتخالف ضابط إدارة الهوية والوصول. الخطورة: عالية.</strong>
+    <span class="badge badge-high">الخطورة: عالية</span>
+  </div>
+  <p><strong>هل هو خطير؟ ولماذا؟</strong> أسلوب لتجربة كلمات مرور شائعة على حسابات كثيرة دون أن تُقفل.</p>
+  <p><strong>ما المطلوب؟</strong> فرض كلمات مرور قوية والتحقق متعدد العوامل وحظر المصدر.</p>
+  
+  <a class="btn-outline" href="grc-incident-4.html">فتح الحادثة #4</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>الحادثة رقم #2: دخول ناجح إلى حساب (faisal) من موقع غير معتاد (Residential ISP (Brazil))، وتخالف ضابط إدارة الهوية والوصول. الخطورة: عالية.</strong>
+    <span class="badge badge-high">الخطورة: عالية</span>
+  </div>
+  <p><strong>هل هو خطير؟ ولماذا؟</strong> الدخول من خارج الدولة قد يعني أن بيانات الدخول مسروقة.</p>
+  <p><strong>ما المطلوب؟</strong> التحقق من الموظف، وتقييد الدخول حسب الموقع، وتفعيل التحقق متعدد العوامل.</p>
+  
+  <a class="btn-outline" href="grc-incident-2.html">فتح الحادثة #2</a>
+</article>
+
+
+
+
+<article class="card status-attention">
+  <div class="incident-title">
+    <strong>الحادثة رقم #3: دخول إلى حساب (khalid) في وقت غير معتاد (بين منتصف الليل والخامسة فجراً)، وتخالف ضابط إدارة الهوية والوصول. الخطورة: متوسطة.</strong>
+    <span class="badge badge-medium">الخطورة: متوسطة</span>
+  </div>
+  <p><strong>هل هو خطير؟ ولماذا؟</strong> قد يكون استخداماً غير مصرح به إذا لم يكن الموظف يعمل في هذا الوقت.</p>
+  <p><strong>ما المطلوب؟</strong> التحقق من الموظف، وتحديد أوقات الدخول المسموحة للحسابات الحساسة.</p>
+  
+  <a class="btn-outline" href="grc-incident-3.html">فتح الحادثة #3</a>
+</article>
+
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

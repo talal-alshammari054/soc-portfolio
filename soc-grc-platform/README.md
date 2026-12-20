@@ -5,6 +5,8 @@
 > ⚠️ **Demo only / للعرض التجريبي فقط.** Do not deploy this site publicly with the demo accounts.
 > لا تنشر هذا الموقع علناً بالحسابات التجريبية.
 
+**[Live Demo / العرض التجريبي](https://talal-alshammari054.github.io/soc-portfolio/soc-grc-platform/demo/)**: static pages with fictional data, no server and no login (صفحات ثابتة ببيانات وهمية، بدون خادم وبدون تسجيل دخول).
+
 ---
 
 ## العربية
@@ -67,6 +69,8 @@ flask --app app run
 ثم افتح `http://127.0.0.1:5000`. للتجربة السريعة، ادخل بحساب SOC واضغط أحد أزرار البيانات التجريبية (`auth_sample.csv` مثلاً)، ثم ادخل بحساب GRC.
 
 تشغيل الاختبارات: `python -m unittest discover -s tests -t .`
+
+**العرض التجريبي الثابت:** `python build_demo.py` يعيد بناء مجلد [`demo/`](demo/) من القوالب نفسها، على قاعدة بيانات مؤقتة ببيانات وهمية، بالعربية والإنجليزية. الصفحات لا تحتاج خادماً، والنماذج فيها معطّلة، وعليها شريط «عرض تجريبي ببيانات وهمية».
 
 ### الحسابات التجريبية
 
@@ -150,6 +154,8 @@ flask --app app run
 Open `http://127.0.0.1:5000`. For a quick tour, log in as the SOC account and click a demo-data button (e.g. `auth_sample.csv`), then log in as the GRC account.
 
 Run the tests: `python -m unittest discover -s tests -t .`
+
+**Static demo:** `python build_demo.py` rebuilds the [`demo/`](demo/) folder from the same templates, on a temporary database with fictional data, in Arabic and English. The pages need no server, their forms are disabled, and each carries a "Demo with fictional data" banner.
 
 ### Demo accounts
 

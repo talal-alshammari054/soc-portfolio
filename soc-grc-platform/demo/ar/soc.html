@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>واجهة مركز العمليات الأمنية (SOC) · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<section class="card">
+  <h1>واجهة مركز العمليات الأمنية (SOC)</h1>
+  <p class="muted">ارفع سجلات الدخول، وراجع الحوادث مرتبة حسب الأولوية، ونفّذ المهام القادمة من فريق GRC.</p>
+  <div class="stats">
+    <div class="stat"><span>5</span>الحوادث</div>
+    <div class="stat stat-critical"><span>2</span>حرجة</div>
+    <div class="stat stat-critical"><span>2</span>عالية</div>
+    <div class="stat stat-attention"><span>1</span>متوسطة</div>
+    <a class="stat" href="soc-tasks.html"><span>3</span>مهام مفتوحة</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>رفع سجل وتحليله</h2>
+  <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+    <input type="file" name="logfile" accept=".csv,.json,.log,.txt,.xml" required>
+    <button type="submit" class="btn-primary">حلّل الملف</button>
+  </fieldset></form>
+  <p class="muted small">الصيغ المقبولة: csv, json, log, txt, xml. الحد الأقصى 5 ميجابايت. الملف يُحلَّل في الذاكرة ولا يُحفظ؛ تُحفظ النتائج فقط.</p>
+  <h3>أو جرّب بيانات تجريبية</h3>
+  <div class="sample-buttons">
+    
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+      <input type="hidden" name="sample" value="auth_sample.csv">
+      <button type="submit" class="btn-outline" dir="ltr">auth_sample.csv</button>
+    </fieldset></form>
+    
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+      <input type="hidden" name="sample" value="auth_sample.json">
+      <button type="submit" class="btn-outline" dir="ltr">auth_sample.json</button>
+    </fieldset></form>
+    
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+      <input type="hidden" name="sample" value="auth_sample.txt">
+      <button type="submit" class="btn-outline" dir="ltr">auth_sample.txt</button>
+    </fieldset></form>
+    
+  </div>
+</section>
+
+<section>
+  <h2>الحوادث</h2>
+  
+  
+  <a class="card incident-row status-critical" href="soc-incident-1.html">
+    <div class="incident-title">
+      <strong>الحادثة #1: دخول ناجح بعد محاولات فاشلة</strong>
+      <span class="badge badge-critical">حرجة · 92/100</span>
+    </div>
+    <div class="incident-meta muted">
+      <span dir="ltr">203.0.113.45</span> · Hosting provider (Netherlands) · 
+      <span dir="ltr">sara</span> ·
+      4 التنبيهات · 9 الأحداث ·
+      <span dir="ltr">2026-12-19 02:10:02</span>
+    </div>
+  </a>
+  
+  <a class="card incident-row status-critical" href="soc-incident-5.html">
+    <div class="incident-title">
+      <strong>الحادثة #5: تخمين كلمة المرور (Brute force)</strong>
+      <span class="badge badge-critical">حرجة · 73/100</span>
+    </div>
+    <div class="incident-meta muted">
+      <span dir="ltr">203.0.113.20</span> · Hosting provider (Netherlands) · 
+      <span dir="ltr">admin, khalid, root</span> ·
+      1 التنبيهات · 6 الأحداث ·
+      <span dir="ltr">2026-12-21 01:02:11</span>
+    </div>
+  </a>
+  
+  <a class="card incident-row status-critical" href="soc-incident-4.html">
+    <div class="incident-title">
+      <strong>الحادثة #4: رش كلمات المرور (Password spraying)</strong>
+      <span class="badge badge-high">عالية · 63/100</span>
+    </div>
+    <div class="incident-meta muted">
+      <span dir="ltr">203.0.113.140</span> · Cloud provider (Singapore) · 
+      <span dir="ltr">ahmed, faisal, khalid, noura, sara, temp.contractor</span> ·
+      1 التنبيهات · 6 الأحداث ·
+      <span dir="ltr">2026-12-20 23:05:01</span>
+    </div>
+  </a>
+  
+  <a class="card incident-row status-critical" href="soc-incident-2.html">
+    <div class="incident-title">
+      <strong>الحادثة #2: دخول من موقع غير معتاد</strong>
+      <span class="badge badge-high">عالية · 51/100</span>
+    </div>
+    <div class="incident-meta muted">
+      <span dir="ltr">203.0.113.70</span> · Residential ISP (Brazil) · 
+      <span dir="ltr">faisal</span> ·
+      1 التنبيهات · 1 الأحداث ·
+      <span dir="ltr">2026-12-19 14:20:18</span>
+    </div>
+  </a>
+  
+  <a class="card incident-row status-attention" href="soc-incident-3.html">
+    <div class="incident-title">
+      <strong>الحادثة #3: دخول في وقت غير معتاد</strong>
+      <span class="badge badge-medium">متوسطة · 43/100</span>
+    </div>
+    <div class="incident-meta muted">
+      <span dir="ltr">198.51.100.150</span> · Company VPN (Dammam) · 
+      <span dir="ltr">khalid</span> ·
+      1 التنبيهات · 1 الأحداث ·
+      <span dir="ltr">2026-12-19 03:40:55</span>
+    </div>
+  </a>
+  
+</section>
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

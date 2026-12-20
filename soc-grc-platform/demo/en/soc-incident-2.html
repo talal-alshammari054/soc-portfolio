@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident #2 · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/soc-incident-2.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">Incidents</a>
+      <a href="soc-tasks.html">Technical tasks</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/soc-incident-2.html" lang="ar">العربية</a>
+      
+        <span class="who">soc_analyst · SOC analyst</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← Back</a></p>
+<section class="card status-critical">
+  <h1>Incident #2: Logon from unusual location</h1>
+  <p><span class="badge badge-high">High · 51/100</span>
+     <span class="badge">Severity: HIGH</span></p>
+  <dl class="facts">
+    
+    <dt>Source IP</dt><dd dir="ltr">203.0.113.70</dd>
+    <dt>Location</dt><dd>Residential ISP (Brazil)</dd>
+    
+    <dt>Accounts</dt><dd dir="ltr">faisal</dd>
+    <dt>Hosts</dt><dd dir="ltr">WS-04</dd>
+    <dt>IPs</dt><dd dir="ltr">203.0.113.70</dd>
+    <dt>First seen</dt><dd dir="ltr">2026-12-19 14:20:18</dd>
+    <dt>Last seen</dt><dd dir="ltr">2026-12-19 14:20:18</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>The incident in both languages (same reference ID) · Reference ID #2</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>Technical description (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #2: unusual_location.
+Source: 203.0.113.70 [Residential ISP (Brazil)]. Accounts: faisal. Hosts: WS-04.
+Window: 2026-12-19 14:20:18 -&gt; 2026-12-19 14:20:18 (log local time). 1 events, 1 alerts.
+Priority 51/100 (high), severity HIGH.
+MITRE ATT&amp;CK: T1078.</p>
+    </div>
+    <div class="pane">
+      <h3>Plain-language explanation (GRC)</h3>
+      <p>Incident #2: a successful logon to one account (faisal) from an unusual location (Residential ISP (Brazil)), which breaks the Identity and Access Management control. Severity: High.</p>
+      <p><strong>Is it dangerous, and why?</strong> A logon from outside the country may mean the credentials were stolen.</p>
+      <p><strong>What should we do?</strong> Check with the employee, restrict access by location and turn on multi-factor authentication.</p>
+    </div>
+  </div>
+  <p class="muted small">Generated from fixed templates when the incident was created (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>Suggested technical steps</h2>
+  <p class="pre" dir="ltr">1. Confirm with faisal whether a logon from Residential ISP (Brazil) (203.0.113.70) is expected.
+2. If it is not: reset the password, revoke sessions, and enforce MFA or a geo restriction.
+3. Record the findings and actions in incident #2.</p>
+</section>
+
+
+<section>
+  <h2>Alerts (1)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>Logon from unusual location</strong>
+      <span class="badge badge-high">High · 51/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Logon from unusual location: faisal from Residential ISP (Brazil) · 1 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Logon from unusual location
+          → +48 points</li>
+        
+        <li>Frequency (events):
+          1
+          → +3 points</li>
+        
+        <li>Time of day:
+          Business hours
+          → +0 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>1 successful logon(s) from 203.0.113.70 (Sao Paulo, BR)</li><li>Expected countries: SA</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>Technical timeline (1)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Time</th><th>Event</th><th>Account</th>
+        <th>Source IP</th><th>Host</th><th>Logon type</th>
+        <th>Reason</th><th>Linked alerts</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 14:20:18</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">faisal</td>
+          <td dir="ltr">203.0.113.70<br><small class="muted">Residential ISP (Brazil)</small></td>
+          <td dir="ltr">WS-04</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">Logon from unusual location</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

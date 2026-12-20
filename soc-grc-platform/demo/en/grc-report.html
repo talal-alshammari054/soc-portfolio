@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidents and Risk Report · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/grc-report.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">Incidents</a>
+      <a href="grc-risks.html">Risk register</a>
+      <a href="grc-requests.html">My requests to SOC</a>
+      <a href="grc-report.html">Report</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/grc-report.html" lang="ar">العربية</a>
+      
+        <span class="who">grc_officer · GRC officer</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<div class="report-actions no-print">
+  <button type="button" class="btn-primary" onclick="window.print()">Print / save as PDF from the browser</button>
+  
+    <a class="btn-outline" href="report.pdf">Download PDF</a>
+  
+</div>
+
+<article class="report">
+  <header>
+    <h1>Incidents and Risk Report</h1>
+    <p class="muted small">Generated: 20 Dec 2026 20:42 UTC</p>
+    <p class="muted small">
+      Log period analysed: 18 Dec 2026 to 21 Dec 2026
+      
+    </p>
+  </header>
+
+  <h2>Summary</h2>
+  <div class="stats">
+    
+      <div class="stat stat-critical"><span>2</span>Critical</div>
+    
+      <div class="stat stat-critical"><span>2</span>High</div>
+    
+      <div class="stat stat-attention"><span>1</span>Medium</div>
+    
+      <div class="stat "><span>2</span>Open risks</div>
+    
+      <div class="stat "><span>1</span>In treatment</div>
+    
+      <div class="stat "><span>1</span>Closed or accepted</div>
+    
+      <div class="stat "><span>2</span>Open requests</div>
+    
+      <div class="stat "><span>1</span>In progress</div>
+    
+      <div class="stat "><span>1</span>Done</div>
+    
+  </div>
+
+  <h2>Incidents in plain language</h2>
+  
+  
+  <section class="report-incident status-critical">
+    <h3 class="sev-critical">Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.</h3>
+    <p><strong>Is it dangerous, and why?</strong> The password may have been guessed and an unauthorised person may already be in.</p>
+    <p><strong>What should we do?</strong> End the session, reset the password now and confirm with the account owner.</p>
+    <p class="muted small">Related controls: Identity and Access Management, Cybersecurity Incident and Threat Management</p>
+    <p class="muted small">Related findings: password guessing, logon from an unusual location, off-hours logon</p>
+    
+      <p class="muted small">Requests to the SOC team:</p>
+      <ul class="small"><li><bdi>#1 · Lock accounts after 5 failed logon attempts</bdi> · In progress</li><li><bdi>#2 · Reset passwords and end sessions</bdi> · Done</li></ul>
+    
+  </section>
+  
+  <section class="report-incident status-critical">
+    <h3 class="sev-critical">Incident #5: repeated unauthorised logon attempts on 3 accounts, which breaks the Identity and Access Management control. Severity: Critical.</h3>
+    <p><strong>Is it dangerous, and why?</strong> Someone may be trying to guess the password to get into our systems.</p>
+    <p><strong>What should we do?</strong> Turn on multi-factor authentication, lock accounts after 5 failed attempts and block the source.</p>
+    <p class="muted small">Related controls: Identity and Access Management, Event Logs and Cybersecurity Monitoring</p>
+    
+    
+  </section>
+  
+  <section class="report-incident status-critical">
+    <h3 class="sev-high">Incident #4: logon attempts on 6 accounts from a single source, which breaks the Identity and Access Management control. Severity: High.</h3>
+    <p><strong>Is it dangerous, and why?</strong> A way to try common passwords on many accounts without locking them.</p>
+    <p><strong>What should we do?</strong> Enforce strong passwords and multi-factor authentication, and block the source.</p>
+    <p class="muted small">Related controls: Identity and Access Management, Event Logs and Cybersecurity Monitoring</p>
+    
+    
+      <p class="muted small">Requests to the SOC team:</p>
+      <ul class="small"><li><bdi>#3 · Block the source of the attack</bdi> · Open</li></ul>
+    
+  </section>
+  
+  <section class="report-incident status-critical">
+    <h3 class="sev-high">Incident #2: a successful logon to one account (faisal) from an unusual location (Residential ISP (Brazil)), which breaks the Identity and Access Management control. Severity: High.</h3>
+    <p><strong>Is it dangerous, and why?</strong> A logon from outside the country may mean the credentials were stolen.</p>
+    <p><strong>What should we do?</strong> Check with the employee, restrict access by location and turn on multi-factor authentication.</p>
+    <p class="muted small">Related controls: Identity and Access Management, Event Logs and Cybersecurity Monitoring</p>
+    
+    
+  </section>
+  
+  <section class="report-incident status-attention">
+    <h3 class="sev-medium">Incident #3: a logon to one account (khalid) at an unusual time (between midnight and 5 a.m.), which breaks the Identity and Access Management control. Severity: Medium.</h3>
+    <p><strong>Is it dangerous, and why?</strong> It may be unauthorised use if the employee was not working at that time.</p>
+    <p><strong>What should we do?</strong> Check with the employee and set allowed logon hours for sensitive accounts.</p>
+    <p class="muted small">Related controls: Identity and Access Management, Event Logs and Cybersecurity Monitoring</p>
+    
+    
+      <p class="muted small">Requests to the SOC team:</p>
+      <ul class="small"><li><bdi>#4 · Review the logs related to this incident</bdi> · Open</li></ul>
+    
+  </section>
+  
+
+  <h2>Risk register</h2>
+  
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Risk</th><th>Control</th><th>Severity</th><th>Status</th><th>Recommendation</th></tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td>2</td><td dir="auto">Common passwords tried on mail accounts</td><td>Identity and Access Management</td>
+          <td>High</td><td>Open</td><td dir="auto" class="pre">Enforce a strong password policy and block suspicious sources.</td>
+        </tr>
+      
+        <tr class="row-attention">
+          <td>4</td><td dir="auto">No central log storage</td><td>Event Logs and Cybersecurity Monitoring</td>
+          <td>Medium</td><td>Open</td><td dir="auto" class="pre">Send server logs to a central system and review them daily.</td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>1</td><td dir="auto">Account credentials stolen and used from abroad</td><td>Identity and Access Management</td>
+          <td>Critical</td><td>In treatment</td><td dir="auto" class="pre">Turn on multi-factor authentication for all remote-access accounts within a week.</td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>3</td><td dir="auto">Logons from abroad without extra verification</td><td>Identity and Access Management</td>
+          <td>High</td><td>Accepted</td><td dir="auto" class="pre">Restrict access by location, with approved exceptions for travel.</td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+  
+
+  <h2>Important notes</h2>
+  <ul class="muted small"><li>All data in this demo is fictional.</li><li>Mapping inspired by NCA ECC domains; it must be reviewed against the official document.</li><li>Plain-language text was generated from fixed templates and rules when each incident was created, without AI.</li></ul>
+</article>
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRC interface · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/grc.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">Incidents</a>
+      <a href="grc-risks.html">Risk register</a>
+      <a href="grc-requests.html">My requests to SOC</a>
+      <a href="grc-report.html">Report</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/grc.html" lang="ar">العربية</a>
+      
+        <span class="who">grc_officer · GRC officer</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<section class="card">
+  <h1>GRC interface</h1>
+  <p class="muted">Security incidents in plain language: what happened, why it matters and what to do, with the related control.</p>
+  <div class="stats">
+    <div class="stat"><span>5</span>Incidents</div>
+    <div class="stat stat-critical"><span>2</span>Critical</div>
+    <div class="stat stat-critical"><span>2</span>High</div>
+    <div class="stat stat-attention"><span>1</span>Medium</div>
+    <a class="stat" href="grc-risks.html"><span>3</span>Open risks</a>
+  </div>
+</section>
+
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.</strong>
+    <span class="badge badge-critical">Severity: Critical</span>
+  </div>
+  <p><strong>Is it dangerous, and why?</strong> The password may have been guessed and an unauthorised person may already be in.</p>
+  <p><strong>What should we do?</strong> End the session, reset the password now and confirm with the account owner.</p>
+  <p class="muted small">Related findings: password guessing, logon from an unusual location, off-hours logon</p>
+  <a class="btn-outline" href="grc-incident-1.html">Open incident #1</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>Incident #5: repeated unauthorised logon attempts on 3 accounts, which breaks the Identity and Access Management control. Severity: Critical.</strong>
+    <span class="badge badge-critical">Severity: Critical</span>
+  </div>
+  <p><strong>Is it dangerous, and why?</strong> Someone may be trying to guess the password to get into our systems.</p>
+  <p><strong>What should we do?</strong> Turn on multi-factor authentication, lock accounts after 5 failed attempts and block the source.</p>
+  
+  <a class="btn-outline" href="grc-incident-5.html">Open incident #5</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>Incident #4: logon attempts on 6 accounts from a single source, which breaks the Identity and Access Management control. Severity: High.</strong>
+    <span class="badge badge-high">Severity: High</span>
+  </div>
+  <p><strong>Is it dangerous, and why?</strong> A way to try common passwords on many accounts without locking them.</p>
+  <p><strong>What should we do?</strong> Enforce strong passwords and multi-factor authentication, and block the source.</p>
+  
+  <a class="btn-outline" href="grc-incident-4.html">Open incident #4</a>
+</article>
+
+
+
+
+<article class="card status-critical">
+  <div class="incident-title">
+    <strong>Incident #2: a successful logon to one account (faisal) from an unusual location (Residential ISP (Brazil)), which breaks the Identity and Access Management control. Severity: High.</strong>
+    <span class="badge badge-high">Severity: High</span>
+  </div>
+  <p><strong>Is it dangerous, and why?</strong> A logon from outside the country may mean the credentials were stolen.</p>
+  <p><strong>What should we do?</strong> Check with the employee, restrict access by location and turn on multi-factor authentication.</p>
+  
+  <a class="btn-outline" href="grc-incident-2.html">Open incident #2</a>
+</article>
+
+
+
+
+<article class="card status-attention">
+  <div class="incident-title">
+    <strong>Incident #3: a logon to one account (khalid) at an unusual time (between midnight and 5 a.m.), which breaks the Identity and Access Management control. Severity: Medium.</strong>
+    <span class="badge badge-medium">Severity: Medium</span>
+  </div>
+  <p><strong>Is it dangerous, and why?</strong> It may be unauthorised use if the employee was not working at that time.</p>
+  <p><strong>What should we do?</strong> Check with the employee and set allowed logon hours for sensitive accounts.</p>
+  
+  <a class="btn-outline" href="grc-incident-3.html">Open incident #3</a>
+</article>
+
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

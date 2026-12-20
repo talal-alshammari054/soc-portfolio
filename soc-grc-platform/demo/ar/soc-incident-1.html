@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحادثة #1 · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc-incident-1.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc-incident-1.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← رجوع</a></p>
+<section class="card status-critical">
+  <h1>الحادثة #1: دخول ناجح بعد محاولات فاشلة</h1>
+  <p><span class="badge badge-critical">حرجة · 92/100</span>
+     <span class="badge">الخطورة: CRITICAL</span></p>
+  <dl class="facts">
+    
+    <dt>عنوان المصدر</dt><dd dir="ltr">203.0.113.45</dd>
+    <dt>الموقع</dt><dd>Hosting provider (Netherlands)</dd>
+    
+    <dt>الحسابات</dt><dd dir="ltr">sara</dd>
+    <dt>الأجهزة</dt><dd dir="ltr">SRV-FILE01</dd>
+    <dt>العناوين</dt><dd dir="ltr">203.0.113.45</dd>
+    <dt>البداية</dt><dd dir="ltr">2026-12-19 02:10:02</dd>
+    <dt>النهاية</dt><dd dir="ltr">2026-12-19 02:17:10</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>الحادثة بلغتين (نفس رقم المرجع) · رقم المرجع #1</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>الوصف التقني (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #1: success_after_failures + brute_force + unusual_location + off_hours_logon.
+Source: 203.0.113.45 [Hosting provider (Netherlands)]. Accounts: sara. Hosts: SRV-FILE01.
+Window: 2026-12-19 02:10:02 -&gt; 2026-12-19 02:17:10 (log local time). 9 events, 4 alerts.
+Priority 92/100 (critical), severity CRITICAL.
+MITRE ATT&amp;CK: T1078, T1110.001.</p>
+    </div>
+    <div class="pane">
+      <h3>الشرح بلغة واضحة (GRC)</h3>
+      <p>الحادثة رقم #1: دخول ناجح إلى حساب (sara) بعد محاولات فاشلة متكررة، وتخالف ضابط إدارة الهوية والوصول. الخطورة: حرجة.</p>
+      <p><strong>هل هو خطير؟ ولماذا؟</strong> قد تكون كلمة المرور خُمّنت وأن شخصاً غير مصرح له دخل فعلاً.</p>
+      <p><strong>ما المطلوب؟</strong> إيقاف الجلسة وتغيير كلمة المرور فوراً والتحقق من صاحب الحساب.</p>
+    </div>
+  </div>
+  <p class="muted small">أُنشئت بالقوالب الثابتة عند إنشاء الحادثة (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>الخطوات التقنية المقترحة</h2>
+  <p class="pre" dir="ltr">1. Treat sara as compromised: force a password reset and revoke active sessions.
+2. Review everything sara did after the successful logon on SRV-FILE01.
+3. Block source IP(s) 203.0.113.45 on the perimeter firewall and VPN gateway.
+4. Confirm the account lockout policy (5 attempts / 10 minutes) is applied on SRV-FILE01.
+5. Search for any successful logon (Event ID 4624) from 203.0.113.45 after 2026-12-19 02:10:02.
+6. Confirm with sara whether a logon from Hosting provider (Netherlands) (203.0.113.45) is expected.
+7. If it is not: reset the password, revoke sessions, and enforce MFA or a geo restriction.
+8. Confirm with the owner of sara that the logon at 2026-12-19 02:10:02 was expected.
+9. Review the session activity on SRV-FILE01 (processes, file access, new accounts).
+10. Record the findings and actions in incident #1.</p>
+</section>
+
+
+<section>
+  <h2>التنبيهات (4)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>دخول ناجح بعد محاولات فاشلة</strong>
+      <span class="badge badge-critical">حرجة · 92/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Successful logon after 8 failures: sara · 9 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          دخول ناجح بعد محاولات فاشلة
+          → +45 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          9
+          → +27 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Success at 2026-12-19 02:17:10 from 203.0.113.45 (10 - RemoteInteractive (RDP))</li><li>Failures came from: 203.0.113.45</li><li>Action: verify with the account owner, reset password, check what the session did</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>تخمين كلمة المرور (Brute force)</strong>
+      <span class="badge badge-critical">حرجة · 79/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Possible brute force from 203.0.113.45 · 8 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          تخمين كلمة المرور (Brute force)
+          → +35 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          8
+          → +24 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>8 failed logons in 6m 28s (2026-12-19 02:10:02 -&gt; 2026-12-19 02:16:30)</li><li>Accounts tried: sara</li><li>Logon type: 10 - RemoteInteractive (RDP)</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1110/001/" rel="noopener noreferrer" target="_blank">T1110.001</a> Brute Force: Password Guessing</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>دخول من موقع غير معتاد</strong>
+      <span class="badge badge-critical">حرجة · 71/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Logon from unusual location: sara from Hosting provider (Netherlands) · 1 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          دخول من موقع غير معتاد
+          → +48 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          1
+          → +3 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>1 successful logon(s) from 203.0.113.45 (Amsterdam, NL)</li><li>Expected countries: SA</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-attention">
+    <div class="incident-title">
+      <strong>دخول في وقت غير معتاد</strong>
+      <span class="badge badge-medium">متوسطة · 43/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Off-hours logon: sara at 02:17 · 1 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          دخول في وقت غير معتاد
+          → +20 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          1
+          → +3 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Logon at 2026-12-19 02:17:10 from 203.0.113.45 (10 - RemoteInteractive (RDP))</li><li>Allowed window starts at 05:00</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>الخط الزمني التقني (9)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>الوقت</th><th>الحدث</th><th>الحساب</th>
+        <th>عنوان المصدر</th><th>الجهاز</th><th>نوع الدخول</th>
+        <th>السبب</th><th>التنبيهات المرتبطة</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:10:02</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:10:41</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:11:20</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:12:05</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:13:12</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:14:30</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:15:44</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:16:30</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:17:10</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">دخول في وقت غير معتاد</span><span class="tag">دخول ناجح بعد محاولات فاشلة</span><span class="tag">دخول من موقع غير معتاد</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>ملاحظات فريق GRC</h2>
+  
+    <div class="note"><p class="pre">الحساب sara يخص الإدارة المالية. يرجى إبلاغ مديرها قبل أي إجراء.</p><small class="muted">grc_officer · 2026-12-20 20:42:07</small></div>
+  
+</section>
+
+
+
+<section>
+  <h2>المهام التقنية</h2>
+  <article class="card task task-in_progress">
+  <header class="task-head">
+    <strong>#1</strong>
+    <span class="badge badge-task-in_progress">قيد التنفيذ</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Set the account lockout policy: threshold = 5 invalid attempts, reset counter after 10 minutes, lockout duration &gt;= 15 minutes.
+2. Apply it to the hosts in scope: SRV-FILE01.
+3. Verify with a test account and confirm Event ID 4740 is logged.
+4. GRC note: &#34;خلال هذا الأسبوع إن أمكن.&#34;.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">قفل الحساب بعد 5 محاولات دخول فاشلة
+خلال هذا الأسبوع إن أمكن.</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="1">
+  <label class="sr-only" for="status-1">الحالة</label>
+  <select id="status-1" name="status">
+    
+    <option value="open" >مفتوحة</option>
+    
+    <option value="in_progress" selected>قيد التنفيذ</option>
+    
+    <option value="done" >منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+      <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · soc_analyst</small>
+    
+  </footer>
+</article><article class="card task task-done">
+  <header class="task-head">
+    <strong>#2</strong>
+    <span class="badge badge-task-done">منجزة</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Force a password reset for sara and revoke active sessions and tokens.
+2. Confirm with the account owners out of band before re-enabling access.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">تغيير كلمات المرور وإيقاف الجلسات</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="1">
+  <label class="sr-only" for="status-2">الحالة</label>
+  <select id="status-2" name="status">
+    
+    <option value="open" >مفتوحة</option>
+    
+    <option value="in_progress" >قيد التنفيذ</option>
+    
+    <option value="done" selected>منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+      <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · soc_analyst</small>
+    
+  </footer>
+</article>
+</section>
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

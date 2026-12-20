@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحادثة #3 · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc-incident-3.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc-incident-3.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← رجوع</a></p>
+<section class="card status-attention">
+  <h1>الحادثة #3: دخول في وقت غير معتاد</h1>
+  <p><span class="badge badge-medium">متوسطة · 43/100</span>
+     <span class="badge">الخطورة: MEDIUM</span></p>
+  <dl class="facts">
+    
+    <dt>عنوان المصدر</dt><dd dir="ltr">198.51.100.150</dd>
+    <dt>الموقع</dt><dd>Company VPN (Dammam)</dd>
+    
+    <dt>الحسابات</dt><dd dir="ltr">khalid</dd>
+    <dt>الأجهزة</dt><dd dir="ltr">WS-07</dd>
+    <dt>العناوين</dt><dd dir="ltr">198.51.100.150</dd>
+    <dt>البداية</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+    <dt>النهاية</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>الحادثة بلغتين (نفس رقم المرجع) · رقم المرجع #3</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>الوصف التقني (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #3: off_hours_logon.
+Source: 198.51.100.150 [Company VPN (Dammam)]. Accounts: khalid. Hosts: WS-07.
+Window: 2026-12-19 03:40:55 -&gt; 2026-12-19 03:40:55 (log local time). 1 events, 1 alerts.
+Priority 43/100 (medium), severity MEDIUM.
+MITRE ATT&amp;CK: T1078.</p>
+    </div>
+    <div class="pane">
+      <h3>الشرح بلغة واضحة (GRC)</h3>
+      <p>الحادثة رقم #3: دخول إلى حساب (khalid) في وقت غير معتاد (بين منتصف الليل والخامسة فجراً)، وتخالف ضابط إدارة الهوية والوصول. الخطورة: متوسطة.</p>
+      <p><strong>هل هو خطير؟ ولماذا؟</strong> قد يكون استخداماً غير مصرح به إذا لم يكن الموظف يعمل في هذا الوقت.</p>
+      <p><strong>ما المطلوب؟</strong> التحقق من الموظف، وتحديد أوقات الدخول المسموحة للحسابات الحساسة.</p>
+    </div>
+  </div>
+  <p class="muted small">أُنشئت بالقوالب الثابتة عند إنشاء الحادثة (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>الخطوات التقنية المقترحة</h2>
+  <p class="pre" dir="ltr">1. Confirm with the owner of khalid that the logon at 2026-12-19 03:40:55 was expected.
+2. Review the session activity on WS-07 (processes, file access, new accounts).
+3. Record the findings and actions in incident #3.</p>
+</section>
+
+
+<section>
+  <h2>التنبيهات (1)</h2>
+  
+  <article class="card status-attention">
+    <div class="incident-title">
+      <strong>دخول في وقت غير معتاد</strong>
+      <span class="badge badge-medium">متوسطة · 43/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Off-hours logon: khalid at 03:40 · 1 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          دخول في وقت غير معتاد
+          → +20 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          1
+          → +3 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Logon at 2026-12-19 03:40:55 from 198.51.100.150 (10 - RemoteInteractive (RDP))</li><li>Allowed window starts at 05:00</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>الخط الزمني التقني (1)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>الوقت</th><th>الحدث</th><th>الحساب</th>
+        <th>عنوان المصدر</th><th>الجهاز</th><th>نوع الدخول</th>
+        <th>السبب</th><th>التنبيهات المرتبطة</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-attention">
+          <td dir="ltr">2026-12-19 03:40:55</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">khalid</td>
+          <td dir="ltr">198.51.100.150<br><small class="muted">Company VPN (Dammam)</small></td>
+          <td dir="ltr">WS-07</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">دخول في وقت غير معتاد</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+<section>
+  <h2>المهام التقنية</h2>
+  <article class="card task task-open">
+  <header class="task-head">
+    <strong>#4</strong>
+    <span class="badge badge-task-open">مفتوحة</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Review authentication logs (Event IDs 4624, 4625, 4648) for accounts khalid and source IPs 198.51.100.150 between 2026-12-19 03:40:55 and 2026-12-19 03:40:55.
+2. List every successful logon and the actions taken in those sessions.
+3. Attach findings to incident #3.
+4. GRC note: &#34;هل كان khalid في مهمة عمل ليلية؟&#34;.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">مراجعة السجلات الخاصة بهذه الحادثة
+هل كان khalid في مهمة عمل ليلية؟</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="3">
+  <label class="sr-only" for="status-4">الحالة</label>
+  <select id="status-4" name="status">
+    
+    <option value="open" selected>مفتوحة</option>
+    
+    <option value="in_progress" >قيد التنفيذ</option>
+    
+    <option value="done" >منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+  </footer>
+</article>
+</section>
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

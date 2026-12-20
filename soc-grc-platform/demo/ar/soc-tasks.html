@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>طلبات GRC كمهام تقنية · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc-tasks.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc-tasks.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<h1>طلبات GRC كمهام تقنية</h1>
+
+<article class="card task task-open">
+  <header class="task-head">
+    <strong>#4</strong>
+    <span class="badge badge-task-open">مفتوحة</span>
+    
+      <a href="soc-incident-3.html">الحادثة المرتبطة #3</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Review authentication logs (Event IDs 4624, 4625, 4648) for accounts khalid and source IPs 198.51.100.150 between 2026-12-19 03:40:55 and 2026-12-19 03:40:55.
+2. List every successful logon and the actions taken in those sessions.
+3. Attach findings to incident #3.
+4. GRC note: &#34;هل كان khalid في مهمة عمل ليلية؟&#34;.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">مراجعة السجلات الخاصة بهذه الحادثة
+هل كان khalid في مهمة عمل ليلية؟</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-4">الحالة</label>
+  <select id="status-4" name="status">
+    
+    <option value="open" selected>مفتوحة</option>
+    
+    <option value="in_progress" >قيد التنفيذ</option>
+    
+    <option value="done" >منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+  </footer>
+</article><article class="card task task-open">
+  <header class="task-head">
+    <strong>#3</strong>
+    <span class="badge badge-task-open">مفتوحة</span>
+    
+      <a href="soc-incident-4.html">الحادثة المرتبطة #4</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Block source IP(s) 203.0.113.140 on the perimeter firewall and VPN gateway.
+2. Watch for further attempts from the same range for 7 days.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">حظر مصدر الهجوم</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-3">الحالة</label>
+  <select id="status-3" name="status">
+    
+    <option value="open" selected>مفتوحة</option>
+    
+    <option value="in_progress" >قيد التنفيذ</option>
+    
+    <option value="done" >منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+  </footer>
+</article><article class="card task task-in_progress">
+  <header class="task-head">
+    <strong>#1</strong>
+    <span class="badge badge-task-in_progress">قيد التنفيذ</span>
+    
+      <a href="soc-incident-1.html">الحادثة المرتبطة #1</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Set the account lockout policy: threshold = 5 invalid attempts, reset counter after 10 minutes, lockout duration &gt;= 15 minutes.
+2. Apply it to the hosts in scope: SRV-FILE01.
+3. Verify with a test account and confirm Event ID 4740 is logged.
+4. GRC note: &#34;خلال هذا الأسبوع إن أمكن.&#34;.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">قفل الحساب بعد 5 محاولات دخول فاشلة
+خلال هذا الأسبوع إن أمكن.</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-1">الحالة</label>
+  <select id="status-1" name="status">
+    
+    <option value="open" >مفتوحة</option>
+    
+    <option value="in_progress" selected>قيد التنفيذ</option>
+    
+    <option value="done" >منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+      <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · soc_analyst</small>
+    
+  </footer>
+</article><article class="card task task-done">
+  <header class="task-head">
+    <strong>#2</strong>
+    <span class="badge badge-task-done">منجزة</span>
+    
+      <a href="soc-incident-1.html">الحادثة المرتبطة #1</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>المهمة التقنية</h3><p class="pre">1. Force a password reset for sara and revoke active sessions and tokens.
+2. Confirm with the account owners out of band before re-enabling access.</p></div>
+    <div><h3>طلب GRC الأصلي</h3><p class="pre muted">تغيير كلمات المرور وإيقاف الجلسات</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-2">الحالة</label>
+  <select id="status-2" name="status">
+    
+    <option value="open" >مفتوحة</option>
+    
+    <option value="in_progress" >قيد التنفيذ</option>
+    
+    <option value="done" selected>منجزة</option>
+    
+  </select>
+  <button type="submit" class="btn-small">تحديث الحالة</button>
+</fieldset></form>
+    
+      <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · soc_analyst</small>
+    
+  </footer>
+</article>
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>
