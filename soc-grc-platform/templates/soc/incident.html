@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "soc/_macros.html" import level_class, level_badge, task_card with context %}
+{% block title %}{{ t('incident') }} #{{ incident.id }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('soc.dashboard') }}">← {{ t('back') }}</a></p>
+<section class="card {{ level_class(incident.priority_level) }}">
+  <h1>{{ t('incident') }} #{{ incident.id }}: {{ t('kind_' ~ incident.kind) }}</h1>
+  <p>{{ level_badge(incident.priority_level, incident.priority) }}
+     <span class="badge">{{ t('severity') }}: {{ incident.severity }}</span></p>
+  <dl class="facts">
+    {% if incident.source_ip %}
+    <dt>{{ t('source_ip') }}</dt><dd dir="ltr">{{ incident.source_ip }}</dd>
+    <dt>{{ t('location') }}</dt><dd>{{ incident.location or t('none') }}</dd>
+    {% endif %}
+    <dt>{{ t('users') }}</dt><dd dir="ltr">{{ incident.users|join(', ') or t('none') }}</dd>
+    <dt>{{ t('hosts') }}</dt><dd dir="ltr">{{ incident.hosts|join(', ') or t('none') }}</dd>
+    <dt>{{ t('ips') }}</dt><dd dir="ltr">{{ incident.ips|join(', ') or t('none') }}</dd>
+    <dt>{{ t('first_seen') }}</dt><dd dir="ltr">{{ incident.first_seen|dt }}</dd>
+    <dt>{{ t('last_seen') }}</dt><dd dir="ltr">{{ incident.last_seen|dt }}</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>{{ t('alerts') }} ({{ incident.alerts|length }})</h2>
+  {% for a in incident.alerts %}
+  <article class="card {{ level_class(a.priority_level) }}">
+    <div class="incident-title">
+      <strong>{{ t('kind_' ~ a.kind) }}</strong>
+      {{ level_badge(a.priority_level, a.priority) }}
+    </div>
+    <p class="muted small" dir="ltr">{{ a.title }} · {{ a.count }} {{ t('events') }}</p>
+    <details>
+      <summary>{{ t('priority_why') }}</summary>
+      <ul>
+        {% for f in a.priority_factors %}
+        <li>{{ t('factor_' ~ f.factor) }}:
+          {% if f.factor == 'type' %}{{ t('kind_' ~ f.value) }}{% elif f.factor == 'time' %}{{ t('band_' ~ f.value) }}{% else %}{{ f.value }}{% endif %}
+          → +{{ f.points }} {{ t('points') }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+    <details>
+      <summary>{{ t('details') }}</summary>
+      <ul dir="ltr" class="ltr-list">
+        {% for d in a.details %}<li>{{ d }}</li>{% endfor %}
+        {% for m in a.mitre %}<li>MITRE ATT&amp;CK: <a href="{{ m.url }}" rel="noopener noreferrer" target="_blank">{{ m.id }}</a> {{ m.name }}</li>{% endfor %}
+      </ul>
+    </details>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>{{ t('timeline') }} ({{ incident.timeline|length }})</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>{{ t('time') }}</th><th>{{ t('event') }}</th><th>{{ t('user') }}</th>
+        <th>{{ t('source_ip') }}</th><th>{{ t('host') }}</th><th>{{ t('logon_type') }}</th>
+        <th>{{ t('reason') }}</th><th>{{ t('tags') }}</th>
+      </tr></thead>
+      <tbody>
+      {% for e in incident.timeline %}
+        <tr class="row-{{ e.status }}">
+          <td dir="ltr">{{ e.time|dt }}</td>
+          <td dir="ltr">{{ e.event_id }} {{ e.event_name }}</td>
+          <td dir="ltr">{{ e.user }}</td>
+          <td dir="ltr">{{ e.source_ip }}{% if e.location %}<br><small class="muted">{{ e.location }}</small>{% endif %}</td>
+          <td dir="ltr">{{ e.host }}</td>
+          <td dir="ltr">{{ e.logon_type_name or e.logon_type }}</td>
+          <td dir="ltr">{{ e.failure_reason }}</td>
+          <td>{% for k in e.alert_kinds %}<span class="tag">{{ t('kind_' ~ k) }}</span>{% endfor %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% if incident.tasks %}
+<section>
+  <h2>{{ t('nav_tasks') }}</h2>
+  {% for task in incident.tasks %}{{ task_card(task, task_statuses, back=incident.id) }}{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

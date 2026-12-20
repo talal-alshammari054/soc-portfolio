@@ -1,0 +1,128 @@
+"""Store and read analysis results (incidents, alerts, timelines, tasks)."""
+import json
+
+TASK_STATUSES = ("open", "in_progress", "done")
+JSON_COLUMNS = ("users", "ips", "hosts", "priority_factors", "mitre", "details", "alert_kinds")
+
+
+def _row(row):
+    """sqlite3.Row -> dict, with JSON columns decoded."""
+    if row is None:
+        return None
+    data = dict(row)
+    for key in JSON_COLUMNS:
+        if key in data and isinstance(data[key], str):
+            data[key] = json.loads(data[key])
+    return data
+
+
+def _dump(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def save_analysis(conn, user_id, filename, fmt, skipped, analysis):
+    """Save one upload's results in a single transaction. Returns (upload_id, incident_ids)."""
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO uploads (filename, fmt, uploaded_by, events_parsed, lines_skipped,"
+            " alert_count, period_start, period_end) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (filename, fmt, user_id, analysis["events"], skipped, analysis["alerts"],
+             analysis["period"]["start"], analysis["period"]["end"]),
+        )
+        upload_id = cur.lastrowid
+        incident_ids = []
+        for inc in analysis["incidents"]:
+            cur = conn.execute(
+                "INSERT INTO incidents (upload_id, kind, severity, priority, priority_level,"
+                " source_ip, location, users, ips, hosts, first_seen, last_seen, alert_count,"
+                " event_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (upload_id, inc["kind"], inc["severity"], inc["priority"], inc["priority_level"],
+                 inc["source_ip"], inc["location"], _dump(inc["users"]), _dump(inc["ips"]),
+                 _dump(inc["hosts"]), inc["first_seen"], inc["last_seen"],
+                 len(inc["alerts"]), inc["event_count"]),
+            )
+            incident_id = cur.lastrowid
+            incident_ids.append(incident_id)
+            conn.executemany(
+                "INSERT INTO alerts (incident_id, kind, severity, title, priority, priority_level,"
+                " priority_factors, source_ip, users, count, first_seen, last_seen, mitre, details)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(incident_id, a["kind"], a["severity"], a["title"], a["priority"],
+                  a["priority_level"], _dump(a["priority_factors"]), a["source_ip"],
+                  _dump(a["users"]), a["count"], a["first_seen"], a["last_seen"],
+                  _dump(a["mitre"]), _dump(a["details"])) for a in inc["alerts"]],
+            )
+            conn.executemany(
+                "INSERT INTO incident_events (incident_id, seq, time, event_id, event_name, user,"
+                " source_ip, host, logon_type, logon_type_name, failure_reason, status, location,"
+                " alert_kinds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                [(incident_id, seq, e["time"], e["event_id"], e["name"], e["user"],
+                  e["source_ip"], e["host"], e["logon_type"], e["logon_type_name"],
+                  e["failure_reason"], e["status"], e["location"], _dump(e["alert_kinds"]))
+                 for seq, e in enumerate(inc["timeline"], start=1)],
+            )
+    return upload_id, incident_ids
+
+
+def list_incidents(conn, limit=100):
+    rows = conn.execute(
+        "SELECT * FROM incidents ORDER BY priority DESC, id DESC LIMIT ?", (limit,)
+    ).fetchall()
+    return [_row(r) for r in rows]
+
+
+def get_incident(conn, incident_id):
+    incident = _row(conn.execute("SELECT * FROM incidents WHERE id = ?", (incident_id,)).fetchone())
+    if incident is None:
+        return None
+    incident["alerts"] = [_row(r) for r in conn.execute(
+        "SELECT * FROM alerts WHERE incident_id = ? ORDER BY priority DESC, id", (incident_id,))]
+    incident["timeline"] = [_row(r) for r in conn.execute(
+        "SELECT * FROM incident_events WHERE incident_id = ? ORDER BY seq", (incident_id,))]
+    incident["tasks"] = list_tasks(conn, incident_id=incident_id)
+    return incident
+
+
+def summary(conn):
+    counts = {level: 0 for level in ("critical", "high", "medium")}
+    for row in conn.execute("SELECT priority_level, COUNT(*) AS n FROM incidents GROUP BY priority_level"):
+        counts[row["priority_level"]] = row["n"]
+    open_tasks = conn.execute("SELECT COUNT(*) FROM tasks WHERE status != 'done'").fetchone()[0]
+    uploads = conn.execute("SELECT COUNT(*) FROM uploads").fetchone()[0]
+    return {"incidents": sum(counts.values()), "by_level": counts,
+            "open_tasks": open_tasks, "uploads": uploads}
+
+
+def list_tasks(conn, incident_id=None):
+    sql = ("SELECT t.*, u.username AS updated_by_name FROM tasks t"
+           " LEFT JOIN users u ON u.id = t.updated_by")
+    params = ()
+    if incident_id is not None:
+        sql += " WHERE t.incident_id = ?"
+        params = (incident_id,)
+    sql += (" ORDER BY CASE t.status WHEN 'open' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END,"
+            " t.id DESC")
+    return [_row(r) for r in conn.execute(sql, params)]
+
+
+def create_task(conn, request_text, technical_text, incident_id=None, created_by=None):
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO tasks (incident_id, request_text, technical_text, created_by)"
+            " VALUES (?, ?, ?, ?)",
+            (incident_id, request_text, technical_text, created_by),
+        )
+    return cur.lastrowid
+
+
+def update_task_status(conn, task_id, status, user_id):
+    """Return True if the task exists and was updated."""
+    if status not in TASK_STATUSES:
+        raise ValueError(f"Unknown task status: {status}")
+    with conn:
+        cur = conn.execute(
+            "UPDATE tasks SET status = ?, updated_by = ?, updated_at = datetime('now')"
+            " WHERE id = ?",
+            (status, user_id, task_id),
+        )
+    return cur.rowcount == 1

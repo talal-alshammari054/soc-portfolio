@@ -1,0 +1,12 @@
+{
+  "_note": "Fictional data for the demo. RFC 5737 IPs only.",
+  "events": [
+    {"time": "2026-12-20T07:55:10+03:00", "event_id": 4624, "user": "faisal", "ip": "192.0.2.33", "host": "WS-04", "logon_type": "2"},
+    {"time": "2026-12-20T23:05:01+03:00", "event_id": 4625, "user": "ahmed", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc000006a"},
+    {"time": "2026-12-20T23:08:44+03:00", "event_id": 4625, "user": "sara", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc000006a"},
+    {"time": "2026-12-20T23:12:19+03:00", "event_id": 4625, "user": "noura", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc000006a"},
+    {"time": "2026-12-20T23:16:02+03:00", "event_id": 4625, "user": "khalid", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc000006a"},
+    {"time": "2026-12-20T23:19:37+03:00", "event_id": 4625, "user": "faisal", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc000006a"},
+    {"time": "2026-12-20T23:23:50+03:00", "event_id": 4625, "user": "temp.contractor", "ip": "203.0.113.140", "host": "SRV-MAIL01", "logon_type": "3", "reason": "0xc0000064"}
+  ]
+}

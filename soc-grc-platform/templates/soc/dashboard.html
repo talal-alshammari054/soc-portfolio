@@ -1,8 +1,57 @@
 {% extends "base.html" %}
+{% from "soc/_macros.html" import level_class, level_badge with context %}
 {% block title %}{{ t('soc_title') }}{% endblock %}
 {% block content %}
 <section class="card">
   <h1>{{ t('soc_title') }}</h1>
   <p class="muted">{{ t('soc_placeholder') }}</p>
+  <div class="stats">
+    <div class="stat"><span>{{ summary.incidents }}</span>{{ t('stat_incidents') }}</div>
+    <div class="stat stat-critical"><span>{{ summary.by_level.critical }}</span>{{ t('stat_critical') }}</div>
+    <div class="stat stat-critical"><span>{{ summary.by_level.high }}</span>{{ t('stat_high') }}</div>
+    <div class="stat stat-attention"><span>{{ summary.by_level.medium }}</span>{{ t('stat_medium') }}</div>
+    <a class="stat" href="{{ url_for('soc.tasks') }}"><span>{{ summary.open_tasks }}</span>{{ t('stat_open_tasks') }}</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>{{ t('upload_title') }}</h2>
+  <form method="post" action="{{ url_for('soc.upload') }}" enctype="multipart/form-data" class="upload-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="logfile" accept="{% for e in extensions %}.{{ e }}{{ ',' if not loop.last }}{% endfor %}" required>
+    <button type="submit" class="btn-primary">{{ t('upload_btn') }}</button>
+  </form>
+  <p class="muted small">{{ t('upload_help', exts=extensions|join(', ')) }}</p>
+  <h3>{{ t('sample_title') }}</h3>
+  <div class="sample-buttons">
+    {% for name in samples %}
+    <form method="post" action="{{ url_for('soc.sample') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="sample" value="{{ name }}">
+      <button type="submit" class="btn-outline" dir="ltr">{{ name }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>{{ t('nav_incidents') }}</h2>
+  {% if not incidents %}
+    <p class="card muted">{{ t('no_incidents') }}</p>
+  {% endif %}
+  {% for inc in incidents %}
+  <a class="card incident-row {{ level_class(inc.priority_level) }}" href="{{ url_for('soc.incident', incident_id=inc.id) }}">
+    <div class="incident-title">
+      <strong>{{ t('incident') }} #{{ inc.id }}: {{ t('kind_' ~ inc.kind) }}</strong>
+      {{ level_badge(inc.priority_level, inc.priority) }}
+    </div>
+    <div class="incident-meta muted">
+      {% if inc.source_ip %}<span dir="ltr">{{ inc.source_ip }}</span>{% if inc.location %} · {{ inc.location }}{% endif %} · {% endif %}
+      <span dir="ltr">{{ inc.users|join(', ') }}</span> ·
+      {{ inc.alert_count }} {{ t('alerts') }} · {{ inc.event_count }} {{ t('events') }} ·
+      <span dir="ltr">{{ inc.first_seen|dt }}</span>
+    </div>
+  </a>
+  {% endfor %}
 </section>
 {% endblock %}

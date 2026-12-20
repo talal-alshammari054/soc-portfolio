@@ -4,7 +4,7 @@ import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, session, url_for
+from flask import Flask, flash, redirect, render_template, session, url_for
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -56,6 +56,11 @@ def create_app(test_config=None):
         if role == "grc":
             return redirect(url_for("grc.dashboard"))
         return redirect(url_for("auth.login"))
+
+    @app.errorhandler(413)
+    def too_large(_error):
+        flash(i18n.translate("err_too_large"), "error")
+        return redirect(url_for("index"))
 
     @app.errorhandler(403)
     def forbidden(_error):

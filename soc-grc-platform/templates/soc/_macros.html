@@ -1,0 +1,43 @@
+{% macro level_class(level) -%}
+{{ 'status-attention' if level == 'medium' else 'status-critical' }}
+{%- endmacro %}
+
+{% macro level_badge(level, score) -%}
+<span class="badge badge-{{ level }}">{{ t('level_' ~ level) }} · {{ score }}/100</span>
+{%- endmacro %}
+
+{% macro task_form(task, statuses, back=None) -%}
+<form method="post" action="{{ url_for('soc.task_status', task_id=task['id']) }}" class="inline-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+  <label class="sr-only" for="status-{{ task['id'] }}">{{ t('task_status') }}</label>
+  <select id="status-{{ task['id'] }}" name="status">
+    {% for s in statuses %}
+    <option value="{{ s }}" {{ 'selected' if s == task['status'] }}>{{ t('status_' ~ s) }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn-small">{{ t('task_update') }}</button>
+</form>
+{%- endmacro %}
+
+{% macro task_card(task, statuses, back=None) -%}
+<article class="card task task-{{ task['status'] }}">
+  <header class="task-head">
+    <strong>#{{ task['id'] }}</strong>
+    <span class="badge badge-task-{{ task['status'] }}">{{ t('status_' ~ task['status']) }}</span>
+    {% if task['incident_id'] and not back %}
+      <a href="{{ url_for('soc.incident', incident_id=task['incident_id']) }}">{{ t('related_incident') }} #{{ task['incident_id'] }}</a>
+    {% endif %}
+  </header>
+  <div class="side-by-side">
+    <div><h3>{{ t('task_technical') }}</h3><p class="pre">{{ task['technical_text'] }}</p></div>
+    <div><h3>{{ t('task_request') }}</h3><p class="pre muted">{{ task['request_text'] }}</p></div>
+  </div>
+  <footer class="task-foot">
+    {{ task_form(task, statuses, back) }}
+    {% if task['updated_at'] %}
+      <small class="muted">{{ t('task_last_update') }}: {{ task['updated_at'] }} · {{ task['updated_by_name'] or '' }}</small>
+    {% endif %}
+  </footer>
+</article>
+{%- endmacro %}

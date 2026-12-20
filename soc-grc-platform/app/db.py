@@ -16,6 +16,7 @@ def connect(path):
 
 
 def create_schema(conn):
+    """Idempotent: every statement uses IF NOT EXISTS."""
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     conn.commit()
 
@@ -34,3 +35,9 @@ def close_db(_exc=None):
 
 def init_app(app):
     app.teardown_appcontext(close_db)
+    # Add any tables introduced since the database was created (no data is changed).
+    conn = connect(app.config["DATABASE"])
+    try:
+        create_schema(conn)
+    finally:
+        conn.close()

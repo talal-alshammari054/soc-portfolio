@@ -1,0 +1,12 @@
+{
+  "_note": "Fictional geolocation for the RFC 5737 documentation ranges only. Not real data.",
+  "home_countries": ["SA"],
+  "networks": [
+    {"cidr": "192.0.2.0/24",     "country": "SA", "city": "Riyadh",    "label": "Head office (Riyadh)"},
+    {"cidr": "198.51.100.0/25",  "country": "SA", "city": "Jeddah",    "label": "Jeddah branch"},
+    {"cidr": "198.51.100.128/25","country": "SA", "city": "Dammam",    "label": "Company VPN (Dammam)"},
+    {"cidr": "203.0.113.0/26",   "country": "NL", "city": "Amsterdam", "label": "Hosting provider (Netherlands)"},
+    {"cidr": "203.0.113.64/26",  "country": "BR", "city": "Sao Paulo", "label": "Residential ISP (Brazil)"},
+    {"cidr": "203.0.113.128/25", "country": "SG", "city": "Singapore", "label": "Cloud provider (Singapore)"}
+  ]
+}
