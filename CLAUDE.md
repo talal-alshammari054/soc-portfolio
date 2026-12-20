@@ -45,3 +45,10 @@ Status is always `normal` / `attention` / `critical`. Severity is `CRITICAL` / `
 1. Run a full privacy check. Run `git status` and `git ls-files`. Make sure nothing from `output/`, no `*live*` file, no `.venv/` and no `.idea/` is tracked or staged. Grep the staged files for real usernames, hostnames, emails, and any IP outside RFC 5737 or loopback. Check screenshots too.
 2. Show the results and **ask the user before pushing**. Never push without explicit approval.
 3. Commits are under the user's name only: no `Co-Authored-By` or AI attribution lines.
+
+## Exception: soc-grc-platform only
+These rules override the ones above **only inside `soc-grc-platform/`**. Every other project keeps the rules above unchanged.
+- External libraries are allowed: Flask, anthropic, python-dotenv, fpdf2 and uharfbuzz (plus their dependencies). Versions are pinned in `soc-grc-platform/requirements.txt`, and a virtual environment (`.venv/`, never committed) is used.
+- The README is bilingual (Arabic + English) and may use its own sections instead of the login-analyzer layout.
+- Secrets (`SECRET_KEY`, `ANTHROPIC_API_KEY`, demo passwords) come from environment variables only; `.env.example` holds dummy values. The SQLite database is never committed; `seed.py` creates it and runs only when `APP_ENV=development`.
+- All data rules above still apply: fictional users, RFC 5737 IPs only, no real-machine data.

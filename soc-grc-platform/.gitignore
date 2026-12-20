@@ -1,0 +1,24 @@
+# Local environment and secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# Databases (created by seed.py at run time, never committed)
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploaded logs and generated reports
+uploads/
+reports/
+output/
+*.log
+tmp/
+
+# Session handoff notes (local only)
+.handoff/
