@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "soc/_macros.html" import task_card with context %}
+{% block title %}{{ t('tasks_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('tasks_title') }}</h1>
+{% if not tasks %}<p class="card muted">{{ t('tasks_empty') }}</p>{% endif %}
+{% for task in tasks %}{{ task_card(task, task_statuses) }}{% endfor %}
+{% endblock %}

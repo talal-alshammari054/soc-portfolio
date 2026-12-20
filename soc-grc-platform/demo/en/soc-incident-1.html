@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident #1 · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/soc-incident-1.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">Incidents</a>
+      <a href="soc-tasks.html">Technical tasks</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/soc-incident-1.html" lang="ar">العربية</a>
+      
+        <span class="who">soc_analyst · SOC analyst</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← Back</a></p>
+<section class="card status-critical">
+  <h1>Incident #1: Successful logon after failures</h1>
+  <p><span class="badge badge-critical">Critical · 92/100</span>
+     <span class="badge">Severity: CRITICAL</span></p>
+  <dl class="facts">
+    
+    <dt>Source IP</dt><dd dir="ltr">203.0.113.45</dd>
+    <dt>Location</dt><dd>Hosting provider (Netherlands)</dd>
+    
+    <dt>Accounts</dt><dd dir="ltr">sara</dd>
+    <dt>Hosts</dt><dd dir="ltr">SRV-FILE01</dd>
+    <dt>IPs</dt><dd dir="ltr">203.0.113.45</dd>
+    <dt>First seen</dt><dd dir="ltr">2026-12-19 02:10:02</dd>
+    <dt>Last seen</dt><dd dir="ltr">2026-12-19 02:17:10</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>The incident in both languages (same reference ID) · Reference ID #1</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>Technical description (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #1: success_after_failures + brute_force + unusual_location + off_hours_logon.
+Source: 203.0.113.45 [Hosting provider (Netherlands)]. Accounts: sara. Hosts: SRV-FILE01.
+Window: 2026-12-19 02:10:02 -&gt; 2026-12-19 02:17:10 (log local time). 9 events, 4 alerts.
+Priority 92/100 (critical), severity CRITICAL.
+MITRE ATT&amp;CK: T1078, T1110.001.</p>
+    </div>
+    <div class="pane">
+      <h3>Plain-language explanation (GRC)</h3>
+      <p>Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.</p>
+      <p><strong>Is it dangerous, and why?</strong> The password may have been guessed and an unauthorised person may already be in.</p>
+      <p><strong>What should we do?</strong> End the session, reset the password now and confirm with the account owner.</p>
+    </div>
+  </div>
+  <p class="muted small">Generated from fixed templates when the incident was created (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>Suggested technical steps</h2>
+  <p class="pre" dir="ltr">1. Treat sara as compromised: force a password reset and revoke active sessions.
+2. Review everything sara did after the successful logon on SRV-FILE01.
+3. Block source IP(s) 203.0.113.45 on the perimeter firewall and VPN gateway.
+4. Confirm the account lockout policy (5 attempts / 10 minutes) is applied on SRV-FILE01.
+5. Search for any successful logon (Event ID 4624) from 203.0.113.45 after 2026-12-19 02:10:02.
+6. Confirm with sara whether a logon from Hosting provider (Netherlands) (203.0.113.45) is expected.
+7. If it is not: reset the password, revoke sessions, and enforce MFA or a geo restriction.
+8. Confirm with the owner of sara that the logon at 2026-12-19 02:10:02 was expected.
+9. Review the session activity on SRV-FILE01 (processes, file access, new accounts).
+10. Record the findings and actions in incident #1.</p>
+</section>
+
+
+<section>
+  <h2>Alerts (4)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>Successful logon after failures</strong>
+      <span class="badge badge-critical">Critical · 92/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Successful logon after 8 failures: sara · 9 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Successful logon after failures
+          → +45 points</li>
+        
+        <li>Frequency (events):
+          9
+          → +27 points</li>
+        
+        <li>Time of day:
+          Off-hours (00:00-04:59)
+          → +20 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Success at 2026-12-19 02:17:10 from 203.0.113.45 (10 - RemoteInteractive (RDP))</li><li>Failures came from: 203.0.113.45</li><li>Action: verify with the account owner, reset password, check what the session did</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>Brute force</strong>
+      <span class="badge badge-critical">Critical · 79/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Possible brute force from 203.0.113.45 · 8 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Brute force
+          → +35 points</li>
+        
+        <li>Frequency (events):
+          8
+          → +24 points</li>
+        
+        <li>Time of day:
+          Off-hours (00:00-04:59)
+          → +20 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>8 failed logons in 6m 28s (2026-12-19 02:10:02 -&gt; 2026-12-19 02:16:30)</li><li>Accounts tried: sara</li><li>Logon type: 10 - RemoteInteractive (RDP)</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1110/001/" rel="noopener noreferrer" target="_blank">T1110.001</a> Brute Force: Password Guessing</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>Logon from unusual location</strong>
+      <span class="badge badge-critical">Critical · 71/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Logon from unusual location: sara from Hosting provider (Netherlands) · 1 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Logon from unusual location
+          → +48 points</li>
+        
+        <li>Frequency (events):
+          1
+          → +3 points</li>
+        
+        <li>Time of day:
+          Off-hours (00:00-04:59)
+          → +20 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>1 successful logon(s) from 203.0.113.45 (Amsterdam, NL)</li><li>Expected countries: SA</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+  <article class="card status-attention">
+    <div class="incident-title">
+      <strong>Off-hours logon</strong>
+      <span class="badge badge-medium">Medium · 43/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Off-hours logon: sara at 02:17 · 1 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Off-hours logon
+          → +20 points</li>
+        
+        <li>Frequency (events):
+          1
+          → +3 points</li>
+        
+        <li>Time of day:
+          Off-hours (00:00-04:59)
+          → +20 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Logon at 2026-12-19 02:17:10 from 203.0.113.45 (10 - RemoteInteractive (RDP))</li><li>Allowed window starts at 05:00</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>Technical timeline (9)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Time</th><th>Event</th><th>Account</th>
+        <th>Source IP</th><th>Host</th><th>Logon type</th>
+        <th>Reason</th><th>Linked alerts</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:10:02</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:10:41</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:11:20</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:12:05</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:13:12</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:14:30</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:15:44</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:16:30</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Brute force</span><span class="tag">Successful logon after failures</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 02:17:10</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.45<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr">SRV-FILE01</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">Off-hours logon</span><span class="tag">Successful logon after failures</span><span class="tag">Logon from unusual location</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>Notes from the GRC team</h2>
+  
+    <div class="note"><p class="pre">The account sara belongs to the Finance department. Please inform their manager first.</p><small class="muted">grc_officer · 2026-12-20 20:42:09</small></div>
+  
+</section>
+
+
+
+<section>
+  <h2>Technical tasks</h2>
+  <article class="card task task-in_progress">
+  <header class="task-head">
+    <strong>#1</strong>
+    <span class="badge badge-task-in_progress">In progress</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Set the account lockout policy: threshold = 5 invalid attempts, reset counter after 10 minutes, lockout duration &gt;= 15 minutes.
+2. Apply it to the hosts in scope: SRV-FILE01.
+3. Verify with a test account and confirm Event ID 4740 is logged.
+4. GRC note: &#34;This week if possible.&#34;.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Lock accounts after 5 failed logon attempts
+This week if possible.</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="1">
+  <label class="sr-only" for="status-1">Status</label>
+  <select id="status-1" name="status">
+    
+    <option value="open" >Open</option>
+    
+    <option value="in_progress" selected>In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+      <small class="muted">Last update: 2026-12-20 20:42:09 · soc_analyst</small>
+    
+  </footer>
+</article><article class="card task task-done">
+  <header class="task-head">
+    <strong>#2</strong>
+    <span class="badge badge-task-done">Done</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Force a password reset for sara and revoke active sessions and tokens.
+2. Confirm with the account owners out of band before re-enabling access.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Reset passwords and end sessions</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="1">
+  <label class="sr-only" for="status-2">Status</label>
+  <select id="status-2" name="status">
+    
+    <option value="open" >Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" selected>Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+      <small class="muted">Last update: 2026-12-20 20:42:09 · soc_analyst</small>
+    
+  </footer>
+</article>
+</section>
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ t('report_title') }}{% endblock %}
+{% block content %}
+<div class="report-actions no-print">
+  <button type="button" class="btn-primary" onclick="window.print()">{{ t('report_print') }}</button>
+  {% if pdf_available %}
+    <a class="btn-outline" href="{{ url_for('grc.report_pdf') }}">{{ t('report_download_pdf') }}</a>
+  {% endif %}
+</div>
+
+<article class="report">
+  <header>
+    <h1>{{ t('report_title') }}</h1>
+    <p class="muted small">{{ t('report_generated', when=report.generated) }}</p>
+    <p class="muted small">
+      {% if report.period %}{{ t('report_period', start=report.period[0], end=report.period[1]) }}
+      {% else %}{{ t('report_no_period') }}{% endif %}
+    </p>
+  </header>
+
+  <h2>{{ t('report_summary') }}</h2>
+  <div class="stats">
+    {% for label, value, level in report.stats %}
+      <div class="stat {{ 'stat-critical' if level in ('critical', 'high') else ('stat-attention' if level == 'medium') }}"><span>{{ value }}</span>{{ label }}</div>
+    {% endfor %}
+  </div>
+
+  <h2>{{ t('report_incidents') }}</h2>
+  {% if not report.incidents %}<p class="muted">{{ t('report_no_incidents') }}</p>{% endif %}
+  {% for item in report.incidents %}
+  <section class="report-incident {{ 'status-attention' if item.severity == 'medium' else 'status-critical' }}">
+    <h3 class="sev-{{ item.severity }}">{{ item.summary }}</h3>
+    <p><strong>{{ t('why_matters') }}</strong> {{ item.why }}</p>
+    <p><strong>{{ t('what_to_do') }}</strong> {{ item.action }}</p>
+    <p class="muted small">{{ t('report_controls') }}: {{ item.controls|join('، ' if lang == 'ar' else ', ') }}</p>
+    {% if item.related %}<p class="muted small">{{ t('related_findings') }}: {{ item.related|join('، ' if lang == 'ar' else ', ') }}</p>{% endif %}
+    {% if item.requests %}
+      <p class="muted small">{{ t('report_requests') }}:</p>
+      <ul class="small">{% for r in item.requests %}<li><bdi>#{{ r.id }} · {{ r.label }}</bdi> · {{ r.status_label }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <h2>{{ t('report_risks') }}</h2>
+  {% if not report.risks %}<p class="muted">{{ t('report_no_risks') }}</p>{% else %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>{{ t('risk') }}</th><th>{{ t('control') }}</th><th>{{ t('severity') }}</th><th>{{ t('risk_status') }}</th><th>{{ t('recommendation') }}</th></tr></thead>
+      <tbody>
+      {% for r in report.risks %}
+        <tr class="{{ 'row-critical' if r.severity in ('high', 'critical') else 'row-attention' }}">
+          <td>{{ r.id }}</td><td dir="auto">{{ r.title }}</td><td>{{ r.control }}</td>
+          <td>{{ r.severity_label }}</td><td>{{ r.status_label }}</td><td dir="auto" class="pre">{{ r.recommendation }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <h2>{{ t('report_notes_title') }}</h2>
+  <ul class="muted small">{% for note in report.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+</article>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}403 · {{ t('app_name') }}{% endblock %}
+{% block content %}
+<section class="card narrow status-critical">
+  <h1>{{ t('forbidden_title') }}</h1>
+  <p>{{ t('forbidden_body') }}</p>
+  <a class="btn-primary" href="{{ url_for('index') }}">{{ t('back_home') }}</a>
+</section>
+{% endblock %}

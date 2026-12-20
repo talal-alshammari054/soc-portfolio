@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحادثة #5 · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc-incident-5.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc-incident-5.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← رجوع</a></p>
+<section class="card status-critical">
+  <h1>الحادثة #5: تخمين كلمة المرور (Brute force)</h1>
+  <p><span class="badge badge-critical">حرجة · 73/100</span>
+     <span class="badge">الخطورة: HIGH</span></p>
+  <dl class="facts">
+    
+    <dt>عنوان المصدر</dt><dd dir="ltr">203.0.113.20</dd>
+    <dt>الموقع</dt><dd>Hosting provider (Netherlands)</dd>
+    
+    <dt>الحسابات</dt><dd dir="ltr">admin, khalid, root</dd>
+    <dt>الأجهزة</dt><dd dir="ltr">لا يوجد</dd>
+    <dt>العناوين</dt><dd dir="ltr">203.0.113.20</dd>
+    <dt>البداية</dt><dd dir="ltr">2026-12-21 01:02:11</dd>
+    <dt>النهاية</dt><dd dir="ltr">2026-12-21 01:02:53</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>الحادثة بلغتين (نفس رقم المرجع) · رقم المرجع #5</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>الوصف التقني (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #5: brute_force.
+Source: 203.0.113.20 [Hosting provider (Netherlands)]. Accounts: admin, khalid, root. Hosts: (not specified).
+Window: 2026-12-21 01:02:11 -&gt; 2026-12-21 01:02:53 (log local time). 6 events, 1 alerts.
+Priority 73/100 (critical), severity HIGH.
+MITRE ATT&amp;CK: T1110.001.</p>
+    </div>
+    <div class="pane">
+      <h3>الشرح بلغة واضحة (GRC)</h3>
+      <p>الحادثة رقم #5: محاولات دخول غير مصرح بها متكررة على 3 حسابات، وتخالف ضابط إدارة الهوية والوصول. الخطورة: حرجة.</p>
+      <p><strong>هل هو خطير؟ ولماذا؟</strong> قد يعني أن شخصاً يحاول تخمين كلمة المرور للوصول إلى أنظمة الجهة.</p>
+      <p><strong>ما المطلوب؟</strong> تفعيل التحقق متعدد العوامل، وقفل الحساب بعد 5 محاولات فاشلة، وحظر المصدر.</p>
+    </div>
+  </div>
+  <p class="muted small">أُنشئت بالقوالب الثابتة عند إنشاء الحادثة (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>الخطوات التقنية المقترحة</h2>
+  <p class="pre" dir="ltr">1. Block source IP(s) 203.0.113.20 on the perimeter firewall and VPN gateway.
+2. Confirm the account lockout policy (5 attempts / 10 minutes) is applied on (not specified).
+3. Search for any successful logon (Event ID 4624) from 203.0.113.20 after 2026-12-21 01:02:11.
+4. Record the findings and actions in incident #5.</p>
+</section>
+
+
+<section>
+  <h2>التنبيهات (1)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>تخمين كلمة المرور (Brute force)</strong>
+      <span class="badge badge-critical">حرجة · 73/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Possible brute force from 203.0.113.20 · 6 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          تخمين كلمة المرور (Brute force)
+          → +35 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          6
+          → +18 نقاط</li>
+        
+        <li>التوقيت:
+          خارج الدوام (00:00-04:59)
+          → +20 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>6 failed logons in 42s (2026-12-21 01:02:11 -&gt; 2026-12-21 01:02:53)</li><li>Accounts tried: admin, khalid, root</li><li>Logon type: 3 - Network (SMB, shared folder)</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1110/001/" rel="noopener noreferrer" target="_blank">T1110.001</a> Brute Force: Password Guessing</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>الخط الزمني التقني (6)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>الوقت</th><th>الحدث</th><th>الحساب</th>
+        <th>عنوان المصدر</th><th>الجهاز</th><th>نوع الدخول</th>
+        <th>السبب</th><th>التنبيهات المرتبطة</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:11</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">root</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:19</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">root</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:27</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">admin</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:36</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">admin</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:44</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">khalid</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-21 01:02:53</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">khalid</td>
+          <td dir="ltr">203.0.113.20<br><small class="muted">Hosting provider (Netherlands)</small></td>
+          <td dir="ltr"></td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Other (unknown)</td>
+          <td><span class="tag">تخمين كلمة المرور (Brute force)</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

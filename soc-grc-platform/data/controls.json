@@ -1,0 +1,40 @@
+{
+  "_note": "Inspired by the domains of the NCA Essential Cybersecurity Controls (ECC). General domain names only: no control numbers are used, and this mapping must be reviewed against the official NCA document before any real use.",
+  "framework": {"ar": "مستوحى من الضوابط الأساسية للأمن السيبراني (ECC)", "en": "Inspired by NCA Essential Cybersecurity Controls (ECC)"},
+  "controls": [
+    {
+      "id": "iam",
+      "name": {"ar": "إدارة الهوية والوصول", "en": "Identity and Access Management"},
+      "description": {
+        "ar": "التأكد من أن الوصول إلى الأنظمة يقتصر على الأشخاص المصرح لهم، بكلمات مرور قوية وتحقق متعدد العوامل وصلاحيات بقدر الحاجة.",
+        "en": "Make sure only authorised people can access systems, with strong passwords, multi-factor authentication and least privilege."
+      }
+    },
+    {
+      "id": "logging",
+      "name": {"ar": "إدارة سجلات الأحداث ومراقبة الأمن السيبراني", "en": "Event Logs and Cybersecurity Monitoring"},
+      "description": {
+        "ar": "تسجيل الأحداث المهمة وحمايتها ومراقبتها باستمرار لاكتشاف النشاط المشبوه مبكراً.",
+        "en": "Record important events, protect the logs and monitor them continuously to spot suspicious activity early."
+      }
+    },
+    {
+      "id": "incident",
+      "name": {"ar": "إدارة حوادث وتهديدات الأمن السيبراني", "en": "Cybersecurity Incident and Threat Management"},
+      "description": {
+        "ar": "اكتشاف الحوادث والاستجابة لها واحتواؤها والتعلّم منها في الوقت المناسب.",
+        "en": "Detect, respond to, contain and learn from incidents in a timely way."
+      }
+    }
+  ],
+  "mapping": {
+    "brute_force": ["iam", "logging"],
+    "success_after_failures": ["iam", "incident"],
+    "password_spraying": ["iam", "logging"],
+    "off_hours_logon": ["iam", "logging"],
+    "unusual_location": ["iam", "logging"],
+    "admin_group_add": ["iam"],
+    "new_admin_account": ["iam", "incident"],
+    "log_cleared": ["logging", "incident"]
+  }
+}

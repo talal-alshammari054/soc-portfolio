@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident #4 · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/soc-incident-4.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">Incidents</a>
+      <a href="soc-tasks.html">Technical tasks</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/soc-incident-4.html" lang="ar">العربية</a>
+      
+        <span class="who">soc_analyst · SOC analyst</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← Back</a></p>
+<section class="card status-critical">
+  <h1>Incident #4: Password spraying</h1>
+  <p><span class="badge badge-high">High · 63/100</span>
+     <span class="badge">Severity: HIGH</span></p>
+  <dl class="facts">
+    
+    <dt>Source IP</dt><dd dir="ltr">203.0.113.140</dd>
+    <dt>Location</dt><dd>Cloud provider (Singapore)</dd>
+    
+    <dt>Accounts</dt><dd dir="ltr">ahmed, faisal, khalid, noura, sara, temp.contractor</dd>
+    <dt>Hosts</dt><dd dir="ltr">SRV-MAIL01</dd>
+    <dt>IPs</dt><dd dir="ltr">203.0.113.140</dd>
+    <dt>First seen</dt><dd dir="ltr">2026-12-20 23:05:01</dd>
+    <dt>Last seen</dt><dd dir="ltr">2026-12-20 23:23:50</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>The incident in both languages (same reference ID) · Reference ID #4</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>Technical description (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #4: password_spraying.
+Source: 203.0.113.140 [Cloud provider (Singapore)]. Accounts: ahmed, faisal, khalid, noura, sara, temp.contractor. Hosts: SRV-MAIL01.
+Window: 2026-12-20 23:05:01 -&gt; 2026-12-20 23:23:50 (log local time). 6 events, 1 alerts.
+Priority 63/100 (high), severity HIGH.
+MITRE ATT&amp;CK: T1110.003.</p>
+    </div>
+    <div class="pane">
+      <h3>Plain-language explanation (GRC)</h3>
+      <p>Incident #4: logon attempts on 6 accounts from a single source, which breaks the Identity and Access Management control. Severity: High.</p>
+      <p><strong>Is it dangerous, and why?</strong> A way to try common passwords on many accounts without locking them.</p>
+      <p><strong>What should we do?</strong> Enforce strong passwords and multi-factor authentication, and block the source.</p>
+    </div>
+  </div>
+  <p class="muted small">Generated from fixed templates when the incident was created (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>Suggested technical steps</h2>
+  <p class="pre" dir="ltr">1. Block source IP(s) 203.0.113.140.
+2. Check every targeted account (ahmed, faisal, khalid, noura, sara, temp.contractor) for a successful logon in the same window.
+3. Enforce MFA and the password policy for the targeted accounts.
+4. Record the findings and actions in incident #4.</p>
+</section>
+
+
+<section>
+  <h2>Alerts (1)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>Password spraying</strong>
+      <span class="badge badge-high">High · 63/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Possible password spraying from 203.0.113.140 · 6 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Password spraying
+          → +35 points</li>
+        
+        <li>Frequency (events):
+          6
+          → +18 points</li>
+        
+        <li>Time of day:
+          After business hours
+          → +10 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>6 different accounts tried in 18m 49s (2026-12-20 23:05:01 -&gt; 2026-12-20 23:23:50)</li><li>Accounts tried: ahmed, faisal, khalid, noura, sara, temp.contractor</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1110/003/" rel="noopener noreferrer" target="_blank">T1110.003</a> Brute Force: Password Spraying</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>Technical timeline (6)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Time</th><th>Event</th><th>Account</th>
+        <th>Source IP</th><th>Host</th><th>Logon type</th>
+        <th>Reason</th><th>Linked alerts</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:05:01</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">ahmed</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:08:44</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">sara</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:12:19</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">noura</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:16:02</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">khalid</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:19:37</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">faisal</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Wrong password</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-20 23:23:50</td>
+          <td dir="ltr">4625 Failed logon</td>
+          <td dir="ltr">temp.contractor</td>
+          <td dir="ltr">203.0.113.140<br><small class="muted">Cloud provider (Singapore)</small></td>
+          <td dir="ltr">SRV-MAIL01</td>
+          <td dir="ltr">Network (SMB, shared folder)</td>
+          <td dir="ltr">Username does not exist</td>
+          <td><span class="tag">Password spraying</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+<section>
+  <h2>Technical tasks</h2>
+  <article class="card task task-open">
+  <header class="task-head">
+    <strong>#3</strong>
+    <span class="badge badge-task-open">Open</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Block source IP(s) 203.0.113.140 on the perimeter firewall and VPN gateway.
+2. Watch for further attempts from the same range for 7 days.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Block the source of the attack</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="4">
+  <label class="sr-only" for="status-3">Status</label>
+  <select id="status-3" name="status">
+    
+    <option value="open" selected>Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+  </footer>
+</article>
+</section>
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

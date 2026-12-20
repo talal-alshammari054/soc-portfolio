@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident #1 · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/grc-incident-1.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">Incidents</a>
+      <a href="grc-risks.html">Risk register</a>
+      <a href="grc-requests.html">My requests to SOC</a>
+      <a href="grc-report.html">Report</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/grc-incident-1.html" lang="ar">العربية</a>
+      
+        <span class="who">grc_officer · GRC officer</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="grc.html">← Back</a></p>
+
+
+<section class="card status-critical">
+  <h1>Incident #1</h1>
+  <p><span class="badge badge-critical">Severity: Critical</span></p>
+  <h3>What happened?</h3>
+  <p>Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.</p>
+  <h3>Is it dangerous, and why?</h3>
+  <p>The password may have been guessed and an unauthorised person may already be in.</p>
+  <h3>What should we do?</h3>
+  <p>End the session, reset the password now and confirm with the account owner.</p>
+  <p class="muted small">Related findings: password guessing, logon from an unusual location, off-hours logon</p>
+  <details>
+    <summary>Technical details (for the SOC team)</summary>
+    <dl class="facts">
+      <dt>Source IP</dt><dd dir="ltr">203.0.113.45 (Hosting provider (Netherlands))</dd>
+      <dt>Accounts</dt><dd dir="ltr">sara</dd>
+      <dt>Hosts</dt><dd dir="ltr">SRV-FILE01</dd>
+      <dt>First seen</dt><dd dir="ltr">2026-12-19 02:10:02</dd>
+      <dt>Last seen</dt><dd dir="ltr">2026-12-19 02:17:10</dd>
+      <dt>Alerts</dt><dd><span class="tag">Successful logon after failures</span><span class="tag">Brute force</span><span class="tag">Logon from unusual location</span><span class="tag">Off-hours logon</span></dd>
+      <dt>Priority</dt><dd>92/100</dd>
+    </dl>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Related controls</h2>
+  
+  <div class="control">
+    <strong>Identity and Access Management</strong> <span class="badge">Primary control</span>
+    <p class="muted small">Make sure only authorised people can access systems, with strong passwords, multi-factor authentication and least privilege.</p>
+  </div>
+  
+  <div class="control">
+    <strong>Cybersecurity Incident and Threat Management</strong>
+    <p class="muted small">Detect, respond to, contain and learn from incidents in a timely way.</p>
+  </div>
+  
+  <p class="muted small">Mapping inspired by NCA ECC domains; it must be reviewed against the official document.</p>
+</section>
+
+<section class="card">
+  <h2>The incident in both languages (same reference ID) · Reference ID #1</h2>
+  
+  <div class="side-by-side reverse">
+    <div class="pane">
+      <h3>Technical description (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #1: success_after_failures + brute_force + unusual_location + off_hours_logon.
+Source: 203.0.113.45 [Hosting provider (Netherlands)]. Accounts: sara. Hosts: SRV-FILE01.
+Window: 2026-12-19 02:10:02 -&gt; 2026-12-19 02:17:10 (log local time). 9 events, 4 alerts.
+Priority 92/100 (critical), severity CRITICAL.
+MITRE ATT&amp;CK: T1078, T1110.001.</p>
+    </div>
+    <div class="pane">
+      <h3>Plain-language explanation (GRC)</h3>
+      <p>Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.</p>
+      <p><strong>Is it dangerous, and why?</strong> The password may have been guessed and an unauthorised person may already be in.</p>
+      <p><strong>What should we do?</strong> End the session, reset the password now and confirm with the account owner.</p>
+    </div>
+  </div>
+  <p class="muted small">Generated from fixed templates when the incident was created (rules-v1)</p>
+  
+</section>
+
+<section class="card">
+  <h2>Ask the SOC team to act</h2>
+  <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+    <label for="request_type">Request type</label>
+    <select id="request_type" name="request_type">
+      <option value="enable_mfa">Turn on multi-factor authentication for the affected accounts</option><option value="lockout_policy">Lock accounts after 5 failed logon attempts</option><option value="review_logs">Review the logs related to this incident</option><option value="block_source">Block the source of the attack</option><option value="reset_password">Reset passwords and end sessions</option><option value="other">Other request</option>
+    </select>
+    <label for="note">Note (optional; required for &#39;Other&#39;)</label>
+    <textarea id="note" name="note" rows="3" maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">Send request</button>
+  </fieldset></form>
+</section>
+
+<section>
+  <h2>Requests and their status</h2>
+  
+  <article class="card task task-in_progress">
+  <header class="task-head">
+    <strong>#1</strong>
+    <span class="badge badge-task-in_progress">In progress</span>
+    
+      <a href="grc-incident-1.html">Incident #1</a>
+    
+    <small class="muted">Last update: 2026-12-20 20:42:09</small>
+  </header>
+  <div class="side-by-side">
+    <div><h3>Your request</h3><p class="pre">Lock accounts after 5 failed logon attempts
+This week if possible.</p></div>
+    <details><summary>As the SOC team received it</summary><p class="pre muted" dir="ltr">1. Set the account lockout policy: threshold = 5 invalid attempts, reset counter after 10 minutes, lockout duration &gt;= 15 minutes.
+2. Apply it to the hosts in scope: SRV-FILE01.
+3. Verify with a test account and confirm Event ID 4740 is logged.
+4. GRC note: &#34;This week if possible.&#34;.</p></details>
+  </div>
+</article><article class="card task task-done">
+  <header class="task-head">
+    <strong>#2</strong>
+    <span class="badge badge-task-done">Done</span>
+    
+      <a href="grc-incident-1.html">Incident #1</a>
+    
+    <small class="muted">Last update: 2026-12-20 20:42:09</small>
+  </header>
+  <div class="side-by-side">
+    <div><h3>Your request</h3><p class="pre">Reset passwords and end sessions</p></div>
+    <details><summary>As the SOC team received it</summary><p class="pre muted" dir="ltr">1. Force a password reset for sara and revoke active sessions and tokens.
+2. Confirm with the account owners out of band before re-enabling access.</p></details>
+  </div>
+</article>
+</section>
+
+<section class="card">
+  <h2>Notes</h2>
+  
+  
+    <div class="note"><p class="pre">The account sara belongs to the Finance department. Please inform their manager first.</p><small class="muted">grc_officer · 2026-12-20 20:42:09</small></div>
+  
+  <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+    <label for="body">Add a plain-language note</label>
+    <textarea id="body" name="body" rows="3" required maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">Add note</button>
+  </fieldset></form>
+</section>
+
+<section class="card">
+  <h2>Risk register</h2>
+  
+    <h3>Risks recorded for this incident</h3>
+    <ul><li>#1 Account credentials stolen and used from abroad · Critical · In treatment</li></ul>
+    <p><a href="grc-risks.html">Risk register →</a></p>
+  
+  <details >
+    <summary>Add this incident to the risk register</summary>
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+      <label for="risk-title">Risk</label>
+<input id="risk-title" name="title" type="text" required maxlength="200" value="Incident #1: a successful logon to one account (sara) after repeated failed attempts, which breaks the Identity and Access Management control. Severity: Critical.">
+<div class="two-cols">
+  <div>
+    <label for="risk-control">Control</label>
+    <select id="risk-control" name="control_id">
+      <option value="iam" selected>Identity and Access Management</option><option value="logging" >Event Logs and Cybersecurity Monitoring</option><option value="incident" >Cybersecurity Incident and Threat Management</option>
+    </select>
+  </div>
+  <div>
+    <label for="risk-severity">Severity</label>
+    <select id="risk-severity" name="severity">
+      <option value="low" >Low</option><option value="medium" >Medium</option><option value="high" >High</option><option value="critical" selected>Critical</option>
+    </select>
+  </div>
+</div>
+<label for="risk-rec">Recommendation</label>
+<textarea id="risk-rec" name="recommendation" rows="3" required maxlength="2000">End the session, reset the password now and confirm with the account owner.</textarea>
+      <button type="submit" class="btn-primary">Add to register</button>
+    </fieldset></form>
+  </details>
+</section>
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

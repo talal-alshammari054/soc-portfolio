@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident #3 · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/soc-incident-3.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">Incidents</a>
+      <a href="soc-tasks.html">Technical tasks</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/soc-incident-3.html" lang="ar">العربية</a>
+      
+        <span class="who">soc_analyst · SOC analyst</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← Back</a></p>
+<section class="card status-attention">
+  <h1>Incident #3: Off-hours logon</h1>
+  <p><span class="badge badge-medium">Medium · 43/100</span>
+     <span class="badge">Severity: MEDIUM</span></p>
+  <dl class="facts">
+    
+    <dt>Source IP</dt><dd dir="ltr">198.51.100.150</dd>
+    <dt>Location</dt><dd>Company VPN (Dammam)</dd>
+    
+    <dt>Accounts</dt><dd dir="ltr">khalid</dd>
+    <dt>Hosts</dt><dd dir="ltr">WS-07</dd>
+    <dt>IPs</dt><dd dir="ltr">198.51.100.150</dd>
+    <dt>First seen</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+    <dt>Last seen</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>The incident in both languages (same reference ID) · Reference ID #3</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>Technical description (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #3: off_hours_logon.
+Source: 198.51.100.150 [Company VPN (Dammam)]. Accounts: khalid. Hosts: WS-07.
+Window: 2026-12-19 03:40:55 -&gt; 2026-12-19 03:40:55 (log local time). 1 events, 1 alerts.
+Priority 43/100 (medium), severity MEDIUM.
+MITRE ATT&amp;CK: T1078.</p>
+    </div>
+    <div class="pane">
+      <h3>Plain-language explanation (GRC)</h3>
+      <p>Incident #3: a logon to one account (khalid) at an unusual time (between midnight and 5 a.m.), which breaks the Identity and Access Management control. Severity: Medium.</p>
+      <p><strong>Is it dangerous, and why?</strong> It may be unauthorised use if the employee was not working at that time.</p>
+      <p><strong>What should we do?</strong> Check with the employee and set allowed logon hours for sensitive accounts.</p>
+    </div>
+  </div>
+  <p class="muted small">Generated from fixed templates when the incident was created (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>Suggested technical steps</h2>
+  <p class="pre" dir="ltr">1. Confirm with the owner of khalid that the logon at 2026-12-19 03:40:55 was expected.
+2. Review the session activity on WS-07 (processes, file access, new accounts).
+3. Record the findings and actions in incident #3.</p>
+</section>
+
+
+<section>
+  <h2>Alerts (1)</h2>
+  
+  <article class="card status-attention">
+    <div class="incident-title">
+      <strong>Off-hours logon</strong>
+      <span class="badge badge-medium">Medium · 43/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Off-hours logon: khalid at 03:40 · 1 Events</p>
+    <details>
+      <summary>Why this priority</summary>
+      <ul>
+        
+        <li>Alert type:
+          Off-hours logon
+          → +20 points</li>
+        
+        <li>Frequency (events):
+          1
+          → +3 points</li>
+        
+        <li>Time of day:
+          Off-hours (00:00-04:59)
+          → +20 points</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>Technical details</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>Logon at 2026-12-19 03:40:55 from 198.51.100.150 (10 - RemoteInteractive (RDP))</li><li>Allowed window starts at 05:00</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>Technical timeline (1)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Time</th><th>Event</th><th>Account</th>
+        <th>Source IP</th><th>Host</th><th>Logon type</th>
+        <th>Reason</th><th>Linked alerts</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-attention">
+          <td dir="ltr">2026-12-19 03:40:55</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">khalid</td>
+          <td dir="ltr">198.51.100.150<br><small class="muted">Company VPN (Dammam)</small></td>
+          <td dir="ltr">WS-07</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">Off-hours logon</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+<section>
+  <h2>Technical tasks</h2>
+  <article class="card task task-open">
+  <header class="task-head">
+    <strong>#4</strong>
+    <span class="badge badge-task-open">Open</span>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Review authentication logs (Event IDs 4624, 4625, 4648) for accounts khalid and source IPs 198.51.100.150 between 2026-12-19 03:40:55 and 2026-12-19 03:40:55.
+2. List every successful logon and the actions taken in those sessions.
+3. Attach findings to incident #3.
+4. GRC note: &#34;Was khalid on a night shift?&#34;.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Review the logs related to this incident
+Was khalid on a night shift?</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  <input type="hidden" name="back" value="3">
+  <label class="sr-only" for="status-4">Status</label>
+  <select id="status-4" name="status">
+    
+    <option value="open" selected>Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+  </footer>
+</article>
+</section>
+
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

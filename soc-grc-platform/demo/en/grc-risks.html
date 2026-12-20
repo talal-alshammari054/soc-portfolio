@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk register · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/grc-risks.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">Incidents</a>
+      <a href="grc-risks.html">Risk register</a>
+      <a href="grc-requests.html">My requests to SOC</a>
+      <a href="grc-report.html">Report</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/grc-risks.html" lang="ar">العربية</a>
+      
+        <span class="who">grc_officer · GRC officer</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<h1>Risk register</h1>
+
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="risk-table">
+      <thead><tr>
+        <th>#</th><th>Risk</th><th>Control</th><th>Severity</th>
+        <th>Recommendation / Status</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td>2</td>
+          <td>Common passwords tried on mail accounts<br><small class="muted"><a href="grc-incident-4.html">From incident #4</a></small></td>
+          <td>Identity and Access Management</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>
+            <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-2">Recommendation</label>
+              <textarea id="rec-2" name="recommendation" rows="2" required maxlength="2000">Enforce a strong password policy and block suspicious sources.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-2">Status</label>
+                <select id="st-2" name="status">
+                  <option value="open" selected>Open</option><option value="in_treatment" >In treatment</option><option value="accepted" >Accepted</option><option value="closed" >Closed</option>
+                </select>
+                <button type="submit" class="btn-small">Save</button>
+              </div>
+              
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-attention">
+          <td>4</td>
+          <td>No central log storage<br><small class="muted">Manual</small></td>
+          <td>Event Logs and Cybersecurity Monitoring</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>
+            <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-4">Recommendation</label>
+              <textarea id="rec-4" name="recommendation" rows="2" required maxlength="2000">Send server logs to a central system and review them daily.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-4">Status</label>
+                <select id="st-4" name="status">
+                  <option value="open" selected>Open</option><option value="in_treatment" >In treatment</option><option value="accepted" >Accepted</option><option value="closed" >Closed</option>
+                </select>
+                <button type="submit" class="btn-small">Save</button>
+              </div>
+              
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>1</td>
+          <td>Account credentials stolen and used from abroad<br><small class="muted"><a href="grc-incident-1.html">From incident #1</a></small></td>
+          <td>Identity and Access Management</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>
+            <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-1">Recommendation</label>
+              <textarea id="rec-1" name="recommendation" rows="2" required maxlength="2000">Turn on multi-factor authentication for all remote-access accounts within a week.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-1">Status</label>
+                <select id="st-1" name="status">
+                  <option value="open" >Open</option><option value="in_treatment" selected>In treatment</option><option value="accepted" >Accepted</option><option value="closed" >Closed</option>
+                </select>
+                <button type="submit" class="btn-small">Save</button>
+              </div>
+              <small class="muted">Last update: 2026-12-20 20:42:09 · grc_officer</small>
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>3</td>
+          <td>Logons from abroad without extra verification<br><small class="muted"><a href="grc-incident-2.html">From incident #2</a></small></td>
+          <td>Identity and Access Management</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>
+            <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-3">Recommendation</label>
+              <textarea id="rec-3" name="recommendation" rows="2" required maxlength="2000">Restrict access by location, with approved exceptions for travel.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-3">Status</label>
+                <select id="st-3" name="status">
+                  <option value="open" >Open</option><option value="in_treatment" >In treatment</option><option value="accepted" selected>Accepted</option><option value="closed" >Closed</option>
+                </select>
+                <button type="submit" class="btn-small">Save</button>
+              </div>
+              <small class="muted">Last update: 2026-12-20 20:42:09 · grc_officer</small>
+            </fieldset></form>
+          </td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>Add a risk to the register</h2>
+  <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+    <label for="risk-title">Risk</label>
+<input id="risk-title" name="title" type="text" required maxlength="200" value="">
+<div class="two-cols">
+  <div>
+    <label for="risk-control">Control</label>
+    <select id="risk-control" name="control_id">
+      <option value="iam" >Identity and Access Management</option><option value="logging" >Event Logs and Cybersecurity Monitoring</option><option value="incident" >Cybersecurity Incident and Threat Management</option>
+    </select>
+  </div>
+  <div>
+    <label for="risk-severity">Severity</label>
+    <select id="risk-severity" name="severity">
+      <option value="low" >Low</option><option value="medium" selected>Medium</option><option value="high" >High</option><option value="critical" >Critical</option>
+    </select>
+  </div>
+</div>
+<label for="risk-rec">Recommendation</label>
+<textarea id="risk-rec" name="recommendation" rows="3" required maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">Add to register</button>
+  </fieldset></form>
+  <p class="muted small">Mapping inspired by NCA ECC domains; it must be reviewed against the official document.</p>
+</section>
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>

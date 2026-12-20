@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "grc/_macros.html" import sev_class, sev_badge with context %}
+{% block title %}{{ t('grc_title') }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ t('grc_title') }}</h1>
+  <p class="muted">{{ t('grc_placeholder') }}</p>
+  <div class="stats">
+    <div class="stat"><span>{{ summary.incidents }}</span>{{ t('stat_incidents') }}</div>
+    <div class="stat stat-critical"><span>{{ summary.by_level.critical }}</span>{{ t('stat_critical') }}</div>
+    <div class="stat stat-critical"><span>{{ summary.by_level.high }}</span>{{ t('stat_high') }}</div>
+    <div class="stat stat-attention"><span>{{ summary.by_level.medium }}</span>{{ t('stat_medium') }}</div>
+    <a class="stat" href="{{ url_for('grc.risks') }}"><span>{{ risk_summary.open + risk_summary.in_treatment }}</span>{{ t('stat_open_risks') }}</a>
+  </div>
+</section>
+
+{% if not cards %}<p class="card muted">{{ t('no_incidents') }}</p>{% endif %}
+{% for card in cards %}
+{% set b = card.business %}
+{% if not b %}
+<article class="card"><strong>{{ t('incident') }} #{{ card.incident.id }}</strong> <span class="muted">{{ t('translation_missing') }}</span></article>
+{% else %}
+<article class="card {{ sev_class(b.severity) }}">
+  <div class="incident-title">
+    <strong>{{ b.summary }}</strong>
+    {{ sev_badge(b.severity) }}
+  </div>
+  <p><strong>{{ t('why_matters') }}</strong> {{ b.why }}</p>
+  <p><strong>{{ t('what_to_do') }}</strong> {{ b.action }}</p>
+  {% if b.related %}<p class="muted small">{{ t('related_findings') }}: {{ b.related|join('، ' if lang == 'ar' else ', ') }}</p>{% endif %}
+  <a class="btn-outline" href="{{ url_for('grc.incident', incident_id=card.incident.id) }}">{{ t('open_incident') }} #{{ card.incident.id }}</a>
+</article>
+{% endif %}
+{% endfor %}
+{% endblock %}

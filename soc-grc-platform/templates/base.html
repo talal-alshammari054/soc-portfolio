@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('app_name') }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">{{ t('app_name') }}</a>
+    {% if g.user and g.user['role'] == 'soc' %}
+    <nav class="mainnav">
+      <a href="{{ url_for('soc.dashboard') }}">{{ t('nav_incidents') }}</a>
+      <a href="{{ url_for('soc.tasks') }}">{{ t('nav_tasks') }}</a>
+    </nav>
+    {% elif g.user and g.user['role'] == 'grc' %}
+    <nav class="mainnav">
+      <a href="{{ url_for('grc.dashboard') }}">{{ t('nav_grc_incidents') }}</a>
+      <a href="{{ url_for('grc.risks') }}">{{ t('nav_risks') }}</a>
+      <a href="{{ url_for('grc.requests_list') }}">{{ t('nav_requests') }}</a>
+      <a href="{{ url_for('grc.report') }}">{{ t('nav_report') }}</a>
+    </nav>
+    {% endif %}
+    <nav class="actions">
+      <form method="post" action="{{ url_for('i18n.set_lang', code=other_lang) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit" class="link-btn" lang="{{ other_lang }}">{{ t('switch_lang') }}</button>
+      </form>
+      {% if g.user %}
+        <span class="who">{{ g.user['username'] }} · {{ t('role_' ~ g.user['role']) }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn-secondary">{{ t('logout') }}</button>
+        </form>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="flash {{ 'flash-error' if category == 'error' }}" role="status">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">{{ t('demo_note') }}</footer>
+</body>
+</html>

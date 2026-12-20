@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سجل المخاطر · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/grc-risks.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">الحوادث</a>
+      <a href="grc-risks.html">سجل المخاطر</a>
+      <a href="grc-requests.html">طلباتي لفريق SOC</a>
+      <a href="grc-report.html">التقرير</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/grc-risks.html" lang="en">English</a>
+      
+        <span class="who">grc_officer · مسؤول GRC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<h1>سجل المخاطر</h1>
+
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="risk-table">
+      <thead><tr>
+        <th>#</th><th>الخطر</th><th>الضابط</th><th>الخطورة</th>
+        <th>التوصية / الحالة</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td>2</td>
+          <td>تجربة كلمات مرور شائعة على حسابات البريد<br><small class="muted"><a href="grc-incident-4.html">من الحادثة #4</a></small></td>
+          <td>إدارة الهوية والوصول</td>
+          <td><span class="badge badge-high">عالية</span></td>
+          <td>
+            <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-2">التوصية</label>
+              <textarea id="rec-2" name="recommendation" rows="2" required maxlength="2000">فرض سياسة كلمات مرور قوية وحظر المصادر المشبوهة.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-2">الحالة</label>
+                <select id="st-2" name="status">
+                  <option value="open" selected>مفتوح</option><option value="in_treatment" >قيد المعالجة</option><option value="accepted" >مقبول</option><option value="closed" >مغلق</option>
+                </select>
+                <button type="submit" class="btn-small">حفظ</button>
+              </div>
+              
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-attention">
+          <td>4</td>
+          <td>عدم وجود نظام مركزي لحفظ السجلات<br><small class="muted">يدوي</small></td>
+          <td>إدارة سجلات الأحداث ومراقبة الأمن السيبراني</td>
+          <td><span class="badge badge-medium">متوسطة</span></td>
+          <td>
+            <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-4">التوصية</label>
+              <textarea id="rec-4" name="recommendation" rows="2" required maxlength="2000">إرسال سجلات الخوادم إلى نظام مركزي ومراقبتها يومياً.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-4">الحالة</label>
+                <select id="st-4" name="status">
+                  <option value="open" selected>مفتوح</option><option value="in_treatment" >قيد المعالجة</option><option value="accepted" >مقبول</option><option value="closed" >مغلق</option>
+                </select>
+                <button type="submit" class="btn-small">حفظ</button>
+              </div>
+              
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>1</td>
+          <td>سرقة بيانات دخول حساب من خارج المملكة<br><small class="muted"><a href="grc-incident-1.html">من الحادثة #1</a></small></td>
+          <td>إدارة الهوية والوصول</td>
+          <td><span class="badge badge-critical">حرجة</span></td>
+          <td>
+            <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-1">التوصية</label>
+              <textarea id="rec-1" name="recommendation" rows="2" required maxlength="2000">تفعيل التحقق متعدد العوامل لكل حسابات الوصول عن بعد خلال أسبوع.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-1">الحالة</label>
+                <select id="st-1" name="status">
+                  <option value="open" >مفتوح</option><option value="in_treatment" selected>قيد المعالجة</option><option value="accepted" >مقبول</option><option value="closed" >مغلق</option>
+                </select>
+                <button type="submit" class="btn-small">حفظ</button>
+              </div>
+              <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · grc_officer</small>
+            </fieldset></form>
+          </td>
+        </tr>
+      
+        <tr class="row-critical">
+          <td>3</td>
+          <td>دخول من خارج الدولة بدون تحقق إضافي<br><small class="muted"><a href="grc-incident-2.html">من الحادثة #2</a></small></td>
+          <td>إدارة الهوية والوصول</td>
+          <td><span class="badge badge-high">عالية</span></td>
+          <td>
+            <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+              <label class="sr-only" for="rec-3">التوصية</label>
+              <textarea id="rec-3" name="recommendation" rows="2" required maxlength="2000">تقييد الدخول حسب الموقع، مع استثناءات معتمدة للسفر.</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-3">الحالة</label>
+                <select id="st-3" name="status">
+                  <option value="open" >مفتوح</option><option value="in_treatment" >قيد المعالجة</option><option value="accepted" selected>مقبول</option><option value="closed" >مغلق</option>
+                </select>
+                <button type="submit" class="btn-small">حفظ</button>
+              </div>
+              <small class="muted">آخر تحديث: 2026-12-20 20:42:07 · grc_officer</small>
+            </fieldset></form>
+          </td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>إضافة خطر إلى السجل</h2>
+  <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+    <label for="risk-title">الخطر</label>
+<input id="risk-title" name="title" type="text" required maxlength="200" value="">
+<div class="two-cols">
+  <div>
+    <label for="risk-control">الضابط</label>
+    <select id="risk-control" name="control_id">
+      <option value="iam" >إدارة الهوية والوصول</option><option value="logging" >إدارة سجلات الأحداث ومراقبة الأمن السيبراني</option><option value="incident" >إدارة حوادث وتهديدات الأمن السيبراني</option>
+    </select>
+  </div>
+  <div>
+    <label for="risk-severity">الخطورة</label>
+    <select id="risk-severity" name="severity">
+      <option value="low" >منخفضة</option><option value="medium" selected>متوسطة</option><option value="high" >عالية</option><option value="critical" >حرجة</option>
+    </select>
+  </div>
+</div>
+<label for="risk-rec">التوصية</label>
+<textarea id="risk-rec" name="recommendation" rows="3" required maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">إضافة إلى السجل</button>
+  </fieldset></form>
+  <p class="muted small">الربط مستوحى من مجالات الضوابط الأساسية للأمن السيبراني (ECC) ويحتاج مراجعة مقابل الوثيقة الرسمية.</p>
+</section>
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

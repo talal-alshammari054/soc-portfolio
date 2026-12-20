@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحادثة #2 · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/soc-incident-2.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">الحوادث</a>
+      <a href="soc-tasks.html">المهام التقنية</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/soc-incident-2.html" lang="en">English</a>
+      
+        <span class="who">soc_analyst · محلل SOC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="soc.html">← رجوع</a></p>
+<section class="card status-critical">
+  <h1>الحادثة #2: دخول من موقع غير معتاد</h1>
+  <p><span class="badge badge-high">عالية · 51/100</span>
+     <span class="badge">الخطورة: HIGH</span></p>
+  <dl class="facts">
+    
+    <dt>عنوان المصدر</dt><dd dir="ltr">203.0.113.70</dd>
+    <dt>الموقع</dt><dd>Residential ISP (Brazil)</dd>
+    
+    <dt>الحسابات</dt><dd dir="ltr">faisal</dd>
+    <dt>الأجهزة</dt><dd dir="ltr">WS-04</dd>
+    <dt>العناوين</dt><dd dir="ltr">203.0.113.70</dd>
+    <dt>البداية</dt><dd dir="ltr">2026-12-19 14:20:18</dd>
+    <dt>النهاية</dt><dd dir="ltr">2026-12-19 14:20:18</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>الحادثة بلغتين (نفس رقم المرجع) · رقم المرجع #2</h2>
+  
+  <div class="side-by-side ">
+    <div class="pane">
+      <h3>الوصف التقني (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #2: unusual_location.
+Source: 203.0.113.70 [Residential ISP (Brazil)]. Accounts: faisal. Hosts: WS-04.
+Window: 2026-12-19 14:20:18 -&gt; 2026-12-19 14:20:18 (log local time). 1 events, 1 alerts.
+Priority 51/100 (high), severity HIGH.
+MITRE ATT&amp;CK: T1078.</p>
+    </div>
+    <div class="pane">
+      <h3>الشرح بلغة واضحة (GRC)</h3>
+      <p>الحادثة رقم #2: دخول ناجح إلى حساب (faisal) من موقع غير معتاد (Residential ISP (Brazil))، وتخالف ضابط إدارة الهوية والوصول. الخطورة: عالية.</p>
+      <p><strong>هل هو خطير؟ ولماذا؟</strong> الدخول من خارج الدولة قد يعني أن بيانات الدخول مسروقة.</p>
+      <p><strong>ما المطلوب؟</strong> التحقق من الموظف، وتقييد الدخول حسب الموقع، وتفعيل التحقق متعدد العوامل.</p>
+    </div>
+  </div>
+  <p class="muted small">أُنشئت بالقوالب الثابتة عند إنشاء الحادثة (rules-v1)</p>
+  
+</section>
+
+
+<section class="card">
+  <h2>الخطوات التقنية المقترحة</h2>
+  <p class="pre" dir="ltr">1. Confirm with faisal whether a logon from Residential ISP (Brazil) (203.0.113.70) is expected.
+2. If it is not: reset the password, revoke sessions, and enforce MFA or a geo restriction.
+3. Record the findings and actions in incident #2.</p>
+</section>
+
+
+<section>
+  <h2>التنبيهات (1)</h2>
+  
+  <article class="card status-critical">
+    <div class="incident-title">
+      <strong>دخول من موقع غير معتاد</strong>
+      <span class="badge badge-high">عالية · 51/100</span>
+    </div>
+    <p class="muted small" dir="ltr">Logon from unusual location: faisal from Residential ISP (Brazil) · 1 الأحداث</p>
+    <details>
+      <summary>سبب الأولوية</summary>
+      <ul>
+        
+        <li>نوع التنبيه:
+          دخول من موقع غير معتاد
+          → +48 نقاط</li>
+        
+        <li>التكرار (عدد الأحداث):
+          1
+          → +3 نقاط</li>
+        
+        <li>التوقيت:
+          ضمن ساعات العمل
+          → +0 نقاط</li>
+        
+      </ul>
+    </details>
+    <details>
+      <summary>تفاصيل تقنية</summary>
+      <ul dir="ltr" class="ltr-list">
+        <li>1 successful logon(s) from 203.0.113.70 (Sao Paulo, BR)</li><li>Expected countries: SA</li>
+        <li>MITRE ATT&amp;CK: <a href="https://attack.mitre.org/techniques/T1078/" rel="noopener noreferrer" target="_blank">T1078</a> Valid Accounts</li>
+      </ul>
+    </details>
+  </article>
+  
+</section>
+
+<section class="card">
+  <h2>الخط الزمني التقني (1)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>الوقت</th><th>الحدث</th><th>الحساب</th>
+        <th>عنوان المصدر</th><th>الجهاز</th><th>نوع الدخول</th>
+        <th>السبب</th><th>التنبيهات المرتبطة</th>
+      </tr></thead>
+      <tbody>
+      
+        <tr class="row-critical">
+          <td dir="ltr">2026-12-19 14:20:18</td>
+          <td dir="ltr">4624 Successful logon</td>
+          <td dir="ltr">faisal</td>
+          <td dir="ltr">203.0.113.70<br><small class="muted">Residential ISP (Brazil)</small></td>
+          <td dir="ltr">WS-04</td>
+          <td dir="ltr">RemoteInteractive (RDP)</td>
+          <td dir="ltr"></td>
+          <td><span class="tag">دخول من موقع غير معتاد</span></td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

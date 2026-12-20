@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الحادثة #3 · عرض تجريبي ببيانات وهمية</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ عرض تجريبي ببيانات وهمية</strong> <span lang="en">· Demo with fictional data</span>
+  <span class="demo-sub">صفحات ثابتة بدون خادم وبدون تسجيل دخول حقيقي. النماذج معطّلة.</span>
+  <span class="demo-links"><a href="../index.html">صفحة العرض</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../en/grc-incident-3.html" lang="en">English</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">منصة SOC و GRC</a>
+    
+    <nav class="mainnav">
+      <a href="grc.html">الحوادث</a>
+      <a href="grc-risks.html">سجل المخاطر</a>
+      <a href="grc-requests.html">طلباتي لفريق SOC</a>
+      <a href="grc-report.html">التقرير</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../en/grc-incident-3.html" lang="en">English</a>
+      
+        <span class="who">grc_officer · مسؤول GRC</span>
+        <a class="btn-secondary" href="../index.html">صفحة العرض</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<p><a href="grc.html">← رجوع</a></p>
+
+
+<section class="card status-attention">
+  <h1>الحادثة #3</h1>
+  <p><span class="badge badge-medium">الخطورة: متوسطة</span></p>
+  <h3>ماذا حدث؟</h3>
+  <p>الحادثة رقم #3: دخول إلى حساب (khalid) في وقت غير معتاد (بين منتصف الليل والخامسة فجراً)، وتخالف ضابط إدارة الهوية والوصول. الخطورة: متوسطة.</p>
+  <h3>هل هو خطير؟ ولماذا؟</h3>
+  <p>قد يكون استخداماً غير مصرح به إذا لم يكن الموظف يعمل في هذا الوقت.</p>
+  <h3>ما المطلوب؟</h3>
+  <p>التحقق من الموظف، وتحديد أوقات الدخول المسموحة للحسابات الحساسة.</p>
+  
+  <details>
+    <summary>التفاصيل التقنية (لفريق SOC)</summary>
+    <dl class="facts">
+      <dt>عنوان المصدر</dt><dd dir="ltr">198.51.100.150 (Company VPN (Dammam))</dd>
+      <dt>الحسابات</dt><dd dir="ltr">khalid</dd>
+      <dt>الأجهزة</dt><dd dir="ltr">WS-07</dd>
+      <dt>البداية</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+      <dt>النهاية</dt><dd dir="ltr">2026-12-19 03:40:55</dd>
+      <dt>التنبيهات</dt><dd><span class="tag">دخول في وقت غير معتاد</span></dd>
+      <dt>الأولوية</dt><dd>43/100</dd>
+    </dl>
+  </details>
+</section>
+
+<section class="card">
+  <h2>الضوابط المرتبطة</h2>
+  
+  <div class="control">
+    <strong>إدارة الهوية والوصول</strong> <span class="badge">الضابط الرئيسي</span>
+    <p class="muted small">التأكد من أن الوصول إلى الأنظمة يقتصر على الأشخاص المصرح لهم، بكلمات مرور قوية وتحقق متعدد العوامل وصلاحيات بقدر الحاجة.</p>
+  </div>
+  
+  <div class="control">
+    <strong>إدارة سجلات الأحداث ومراقبة الأمن السيبراني</strong>
+    <p class="muted small">تسجيل الأحداث المهمة وحمايتها ومراقبتها باستمرار لاكتشاف النشاط المشبوه مبكراً.</p>
+  </div>
+  
+  <p class="muted small">الربط مستوحى من مجالات الضوابط الأساسية للأمن السيبراني (ECC) ويحتاج مراجعة مقابل الوثيقة الرسمية.</p>
+</section>
+
+<section class="card">
+  <h2>الحادثة بلغتين (نفس رقم المرجع) · رقم المرجع #3</h2>
+  
+  <div class="side-by-side reverse">
+    <div class="pane">
+      <h3>الوصف التقني (SOC)</h3>
+      <p class="pre" dir="ltr">Incident #3: off_hours_logon.
+Source: 198.51.100.150 [Company VPN (Dammam)]. Accounts: khalid. Hosts: WS-07.
+Window: 2026-12-19 03:40:55 -&gt; 2026-12-19 03:40:55 (log local time). 1 events, 1 alerts.
+Priority 43/100 (medium), severity MEDIUM.
+MITRE ATT&amp;CK: T1078.</p>
+    </div>
+    <div class="pane">
+      <h3>الشرح بلغة واضحة (GRC)</h3>
+      <p>الحادثة رقم #3: دخول إلى حساب (khalid) في وقت غير معتاد (بين منتصف الليل والخامسة فجراً)، وتخالف ضابط إدارة الهوية والوصول. الخطورة: متوسطة.</p>
+      <p><strong>هل هو خطير؟ ولماذا؟</strong> قد يكون استخداماً غير مصرح به إذا لم يكن الموظف يعمل في هذا الوقت.</p>
+      <p><strong>ما المطلوب؟</strong> التحقق من الموظف، وتحديد أوقات الدخول المسموحة للحسابات الحساسة.</p>
+    </div>
+  </div>
+  <p class="muted small">أُنشئت بالقوالب الثابتة عند إنشاء الحادثة (rules-v1)</p>
+  
+</section>
+
+<section class="card">
+  <h2>طلب إجراء من فريق SOC</h2>
+  <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+    <label for="request_type">نوع الطلب</label>
+    <select id="request_type" name="request_type">
+      <option value="enable_mfa">تفعيل التحقق متعدد العوامل للحسابات المتأثرة</option><option value="lockout_policy">قفل الحساب بعد 5 محاولات دخول فاشلة</option><option value="review_logs">مراجعة السجلات الخاصة بهذه الحادثة</option><option value="block_source">حظر مصدر الهجوم</option><option value="reset_password">تغيير كلمات المرور وإيقاف الجلسات</option><option value="other">طلب آخر</option>
+    </select>
+    <label for="note">ملاحظة (اختيارية، وإلزامية للطلب الآخر)</label>
+    <textarea id="note" name="note" rows="3" maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">إرسال الطلب</button>
+  </fieldset></form>
+</section>
+
+<section>
+  <h2>الطلبات وحالتها</h2>
+  
+  <article class="card task task-open">
+  <header class="task-head">
+    <strong>#4</strong>
+    <span class="badge badge-task-open">مفتوحة</span>
+    
+      <a href="grc-incident-3.html">الحادثة #3</a>
+    
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>طلبك</h3><p class="pre">مراجعة السجلات الخاصة بهذه الحادثة
+هل كان khalid في مهمة عمل ليلية؟</p></div>
+    <details><summary>كما وصل لفريق SOC</summary><p class="pre muted" dir="ltr">1. Review authentication logs (Event IDs 4624, 4625, 4648) for accounts khalid and source IPs 198.51.100.150 between 2026-12-19 03:40:55 and 2026-12-19 03:40:55.
+2. List every successful logon and the actions taken in those sessions.
+3. Attach findings to incident #3.
+4. GRC note: &#34;هل كان khalid في مهمة عمل ليلية؟&#34;.</p></details>
+  </div>
+</article>
+</section>
+
+<section class="card">
+  <h2>الملاحظات</h2>
+  <p class="muted">لا توجد ملاحظات.</p>
+  
+  <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+    <label for="body">أضف ملاحظة بلغة واضحة</label>
+    <textarea id="body" name="body" rows="3" required maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">إضافة الملاحظة</button>
+  </fieldset></form>
+</section>
+
+<section class="card">
+  <h2>سجل المخاطر</h2>
+  
+  <details open>
+    <summary>إضافة هذه الحادثة إلى سجل المخاطر</summary>
+    <form class="demo-disabled" data-note="معطّل في العرض الثابت" onsubmit="return false"><fieldset disabled>
+      <label for="risk-title">الخطر</label>
+<input id="risk-title" name="title" type="text" required maxlength="200" value="الحادثة رقم #3: دخول إلى حساب (khalid) في وقت غير معتاد (بين منتصف الليل والخامسة فجراً)، وتخالف ضابط إدارة الهوية والوصول. الخطورة: متوسطة.">
+<div class="two-cols">
+  <div>
+    <label for="risk-control">الضابط</label>
+    <select id="risk-control" name="control_id">
+      <option value="iam" selected>إدارة الهوية والوصول</option><option value="logging" >إدارة سجلات الأحداث ومراقبة الأمن السيبراني</option><option value="incident" >إدارة حوادث وتهديدات الأمن السيبراني</option>
+    </select>
+  </div>
+  <div>
+    <label for="risk-severity">الخطورة</label>
+    <select id="risk-severity" name="severity">
+      <option value="low" >منخفضة</option><option value="medium" selected>متوسطة</option><option value="high" >عالية</option><option value="critical" >حرجة</option>
+    </select>
+  </div>
+</div>
+<label for="risk-rec">التوصية</label>
+<textarea id="risk-rec" name="recommendation" rows="3" required maxlength="2000">التحقق من الموظف، وتحديد أوقات الدخول المسموحة للحسابات الحساسة.</textarea>
+      <button type="submit" class="btn-primary">إضافة إلى السجل</button>
+    </fieldset></form>
+  </details>
+</section>
+
+
+  </main>
+  <footer class="footer">بيئة تجريبية ببيانات وهمية فقط.</footer>
+</body>
+</html>

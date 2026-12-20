@@ -1,0 +1,11 @@
+# Fictional demo log. Two formats: key=value and sshd-style messages.
+2026-12-21T01:02:11+03:00 sshd: Failed password for invalid user root from 203.0.113.20 port 50122 ssh2
+2026-12-21T01:02:19+03:00 sshd: Failed password for invalid user root from 203.0.113.20 port 50130 ssh2
+2026-12-21T01:02:27+03:00 sshd: Failed password for invalid user admin from 203.0.113.20 port 50144 ssh2
+2026-12-21T01:02:36+03:00 sshd: Failed password for invalid user admin from 203.0.113.20 port 50150 ssh2
+2026-12-21T01:02:44+03:00 sshd: Failed password for khalid from 203.0.113.20 port 50162 ssh2
+2026-12-21T01:02:53+03:00 sshd: Failed password for khalid from 203.0.113.20 port 50171 ssh2
+2026-12-21T08:15:00+03:00 LOGIN_SUCCESS user=noura src=192.0.2.21 host=WS-02
+2026-12-21 10:40:12 LOGIN_FAILED user=ahmed src=192.0.2.10 host=WS-01
+2026-12-21 10:40:30 LOGIN_SUCCESS user=ahmed src=192.0.2.10 host=WS-01
+this line has no timestamp and is skipped

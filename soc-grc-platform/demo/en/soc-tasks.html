@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRC requests as technical tasks · Demo with fictional data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="demo-banner" role="note">
+  <strong>⚠ Demo with fictional data</strong> <span lang="ar">· عرض تجريبي ببيانات وهمية</span>
+  <span class="demo-sub">Static pages: no server and no real login. Forms are disabled.</span>
+  <span class="demo-links"><a href="../index.html">Demo home</a> · <a href="soc.html">SOC</a> · <a href="grc.html">GRC</a> · <a href="../ar/soc-tasks.html" lang="ar">العربية</a></span>
+</div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">SOC-GRC Platform</a>
+    
+    <nav class="mainnav">
+      <a href="soc.html">Incidents</a>
+      <a href="soc-tasks.html">Technical tasks</a>
+    </nav>
+    
+    <nav class="actions">
+      <a class="link-btn" href="../ar/soc-tasks.html" lang="ar">العربية</a>
+      
+        <span class="who">soc_analyst · SOC analyst</span>
+        <a class="btn-secondary" href="../index.html">Demo home</a>
+      
+    </nav>
+  </header>
+  <main class="container">
+    
+      
+    
+    
+<h1>GRC requests as technical tasks</h1>
+
+<article class="card task task-open">
+  <header class="task-head">
+    <strong>#4</strong>
+    <span class="badge badge-task-open">Open</span>
+    
+      <a href="soc-incident-3.html">Related incident #3</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Review authentication logs (Event IDs 4624, 4625, 4648) for accounts khalid and source IPs 198.51.100.150 between 2026-12-19 03:40:55 and 2026-12-19 03:40:55.
+2. List every successful logon and the actions taken in those sessions.
+3. Attach findings to incident #3.
+4. GRC note: &#34;Was khalid on a night shift?&#34;.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Review the logs related to this incident
+Was khalid on a night shift?</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-4">Status</label>
+  <select id="status-4" name="status">
+    
+    <option value="open" selected>Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+  </footer>
+</article><article class="card task task-open">
+  <header class="task-head">
+    <strong>#3</strong>
+    <span class="badge badge-task-open">Open</span>
+    
+      <a href="soc-incident-4.html">Related incident #4</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Block source IP(s) 203.0.113.140 on the perimeter firewall and VPN gateway.
+2. Watch for further attempts from the same range for 7 days.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Block the source of the attack</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-3">Status</label>
+  <select id="status-3" name="status">
+    
+    <option value="open" selected>Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+  </footer>
+</article><article class="card task task-in_progress">
+  <header class="task-head">
+    <strong>#1</strong>
+    <span class="badge badge-task-in_progress">In progress</span>
+    
+      <a href="soc-incident-1.html">Related incident #1</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Set the account lockout policy: threshold = 5 invalid attempts, reset counter after 10 minutes, lockout duration &gt;= 15 minutes.
+2. Apply it to the hosts in scope: SRV-FILE01.
+3. Verify with a test account and confirm Event ID 4740 is logged.
+4. GRC note: &#34;This week if possible.&#34;.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Lock accounts after 5 failed logon attempts
+This week if possible.</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-1">Status</label>
+  <select id="status-1" name="status">
+    
+    <option value="open" >Open</option>
+    
+    <option value="in_progress" selected>In progress</option>
+    
+    <option value="done" >Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+      <small class="muted">Last update: 2026-12-20 20:42:09 · soc_analyst</small>
+    
+  </footer>
+</article><article class="card task task-done">
+  <header class="task-head">
+    <strong>#2</strong>
+    <span class="badge badge-task-done">Done</span>
+    
+      <a href="soc-incident-1.html">Related incident #1</a>
+    
+  </header>
+  <div class="side-by-side">
+    <div><h3>Technical task</h3><p class="pre">1. Force a password reset for sara and revoke active sessions and tokens.
+2. Confirm with the account owners out of band before re-enabling access.</p></div>
+    <div><h3>Original GRC request</h3><p class="pre muted">Reset passwords and end sessions</p></div>
+  </div>
+  <footer class="task-foot">
+    <form class="demo-disabled" data-note="Disabled in the static demo" onsubmit="return false"><fieldset disabled>
+  
+  <label class="sr-only" for="status-2">Status</label>
+  <select id="status-2" name="status">
+    
+    <option value="open" >Open</option>
+    
+    <option value="in_progress" >In progress</option>
+    
+    <option value="done" selected>Done</option>
+    
+  </select>
+  <button type="submit" class="btn-small">Update status</button>
+</fieldset></form>
+    
+      <small class="muted">Last update: 2026-12-20 20:42:09 · soc_analyst</small>
+    
+  </footer>
+</article>
+
+  </main>
+  <footer class="footer">Demo environment with fictional data only.</footer>
+</body>
+</html>
