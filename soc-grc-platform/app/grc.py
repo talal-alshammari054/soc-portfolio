@@ -1,8 +1,13 @@
 """GRC interface: plain-language incidents, controls, requests, notes and the risk register."""
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+import logging
+
+from flask import (
+    Blueprint, Response, abort, flash, g, redirect, render_template, request, url_for,
+)
 
 from . import grc_store
 from . import incidents as store
+from . import report as report_mod
 from .auth import role_required
 from .db import get_db
 from .i18n import current_lang, translate
@@ -11,6 +16,7 @@ from .translation import (
 )
 
 bp = Blueprint("grc", __name__, url_prefix="/grc")
+log = logging.getLogger(__name__)
 
 TITLE_LIMIT = 200
 
@@ -159,3 +165,33 @@ def update_risk(risk_id):
 @role_required("grc")
 def requests_list():
     return render_template("grc/requests.html", tasks=store.list_tasks(get_db()))
+
+
+@bp.route("/report")
+@role_required("grc")
+def report():
+    """Printable HTML report: always available, and the fallback when PDF fails."""
+    lang = current_lang()
+    return render_template("grc/report.html", report=report_mod.build_report(get_db(), lang),
+                           pdf_available=report_mod.pdf_available())
+
+
+@bp.route("/report.pdf")
+@role_required("grc")
+def report_pdf():
+    lang = current_lang()
+    if not report_mod.pdf_available():
+        flash(translate("report_pdf_unavailable"), "error")
+        return redirect(url_for("grc.report"))
+    data = report_mod.build_report(get_db(), lang)
+    try:
+        pdf = report_mod.render_pdf(data)
+    except Exception:  # any PDF failure falls back to the printable HTML report
+        log.exception("PDF report failed; falling back to HTML")
+        flash(translate("report_pdf_unavailable"), "error")
+        return redirect(url_for("grc.report"))
+    filename = f"grc-report-{data['lang']}.pdf"
+    return Response(pdf, mimetype="application/pdf", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Cache-Control": "no-store",
+    })

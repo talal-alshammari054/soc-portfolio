@@ -217,6 +217,44 @@ TEXTS.update({
     "reference_id": {"ar": "رقم المرجع", "en": "Reference ID"},
 })
 
+TEXTS.update({
+    # Phase 5: report
+    "nav_report": {"ar": "التقرير", "en": "Report"},
+    "report_title": {"ar": "تقرير الحوادث والمخاطر", "en": "Incidents and Risk Report"},
+    "report_generated": {"ar": "تاريخ الإنشاء: {when}", "en": "Generated: {when}"},
+    "report_period": {"ar": "فترة السجلات المحللة: {start} إلى {end}", "en": "Log period analysed: {start} to {end}"},
+    "report_no_period": {"ar": "لم تُحلَّل أي سجلات بعد.", "en": "No logs analysed yet."},
+    "report_summary": {"ar": "الملخص", "en": "Summary"},
+    "report_incidents": {"ar": "الحوادث بلغة واضحة", "en": "Incidents in plain language"},
+    "report_no_incidents": {"ar": "لا توجد حوادث.", "en": "No incidents."},
+    "report_requests": {"ar": "الطلبات لفريق SOC", "en": "Requests to the SOC team"},
+    "report_controls": {"ar": "الضوابط المرتبطة", "en": "Related controls"},
+    "report_risks": {"ar": "سجل المخاطر", "en": "Risk register"},
+    "report_no_risks": {"ar": "سجل المخاطر فارغ.", "en": "The risk register is empty."},
+    "report_notes_title": {"ar": "ملاحظات مهمة", "en": "Important notes"},
+    "report_note_data": {
+        "ar": "البيانات في هذا العرض التجريبي وهمية بالكامل.",
+        "en": "All data in this demo is fictional.",
+    },
+    "report_note_rules": {
+        "ar": "النصوص المبسطة أُنشئت بقوالب وقواعد ثابتة عند إنشاء كل حادثة، دون ذكاء اصطناعي.",
+        "en": "Plain-language text was generated from fixed templates and rules when each incident was created, without AI.",
+    },
+    "report_page": {"ar": "صفحة {n}", "en": "Page {n}"},
+    "report_print": {"ar": "طباعة / حفظ PDF من المتصفح", "en": "Print / save as PDF from the browser"},
+    "report_download_pdf": {"ar": "تنزيل PDF", "en": "Download PDF"},
+    "report_pdf_unavailable": {
+        "ar": "تعذّر إنشاء ملف PDF، فهذه نسخة HTML قابلة للطباعة.",
+        "en": "The PDF could not be created, so here is a printable HTML version.",
+    },
+    "stat_requests_open": {"ar": "طلبات مفتوحة", "en": "Open requests"},
+    "stat_requests_progress": {"ar": "قيد التنفيذ", "en": "In progress"},
+    "stat_requests_done": {"ar": "منجزة", "en": "Done"},
+    "stat_risks_open": {"ar": "مخاطر مفتوحة", "en": "Open risks"},
+    "stat_risks_treatment": {"ar": "قيد المعالجة", "en": "In treatment"},
+    "stat_risks_closed": {"ar": "مغلقة أو مقبولة", "en": "Closed or accepted"},
+})
+
 bp = Blueprint("i18n", __name__)
 
 
@@ -225,12 +263,17 @@ def current_lang():
     return lang if lang in LANGUAGES else DEFAULT_LANG
 
 
-def translate(key, **params):
+def text_for(key, lang, **params):
+    """Text in a given language (used where there is no request, e.g. reports)."""
     entry = TEXTS.get(key)
     if entry is None:
         return key
-    text = entry.get(current_lang(), entry[DEFAULT_LANG])
+    text = entry.get(lang if lang in LANGUAGES else DEFAULT_LANG, entry[DEFAULT_LANG])
     return text.format(**params) if params else text
+
+
+def translate(key, **params):
+    return text_for(key, current_lang(), **params)
 
 
 def format_time(value):

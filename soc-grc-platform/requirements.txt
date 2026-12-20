@@ -7,3 +7,8 @@ click==8.5.1
 MarkupSafe==3.0.4
 blinker==1.9.0
 python-dotenv==1.2.4
+# PDF report (Phase 5): Arabic shaping needs uharfbuzz
+fpdf2==2.9.0
+uharfbuzz==0.57.0
+fonttools==4.69.1
+pillow==13.0.0
