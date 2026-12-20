@@ -14,6 +14,12 @@
       <a href="{{ url_for('soc.dashboard') }}">{{ t('nav_incidents') }}</a>
       <a href="{{ url_for('soc.tasks') }}">{{ t('nav_tasks') }}</a>
     </nav>
+    {% elif g.user and g.user['role'] == 'grc' %}
+    <nav class="mainnav">
+      <a href="{{ url_for('grc.dashboard') }}">{{ t('nav_grc_incidents') }}</a>
+      <a href="{{ url_for('grc.risks') }}">{{ t('nav_risks') }}</a>
+      <a href="{{ url_for('grc.requests_list') }}">{{ t('nav_requests') }}</a>
+    </nav>
     {% endif %}
     <nav class="actions">
       <form method="post" action="{{ url_for('i18n.set_lang', code=other_lang) }}">

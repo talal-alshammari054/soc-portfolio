@@ -15,9 +15,21 @@ def connect(path):
     return conn
 
 
+# Columns added after a table was first released: (table, column, definition).
+# CREATE TABLE IF NOT EXISTS does not add them to an existing database.
+ADDED_COLUMNS = (
+    ("tasks", "request_type", "TEXT NOT NULL DEFAULT 'other'"),
+    ("tasks", "translation_source", "TEXT NOT NULL DEFAULT 'rules'"),
+)
+
+
 def create_schema(conn):
-    """Idempotent: every statement uses IF NOT EXISTS."""
+    """Idempotent: every statement uses IF NOT EXISTS, and missing columns are added."""
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    for table, column, definition in ADDED_COLUMNS:
+        existing = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        if column not in existing:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
     conn.commit()
 
 

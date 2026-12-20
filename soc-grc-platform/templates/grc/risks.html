@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "grc/_macros.html" import sev_class, risk_fields with context %}
+{% block title %}{{ t('risk_register') }}{% endblock %}
+{% block content %}
+<h1>{{ t('risk_register') }}</h1>
+{% if not risks %}<p class="card muted">{{ t('risks_empty') }}</p>{% endif %}
+{% if risks %}
+<section class="card">
+  <div class="table-wrap">
+    <table class="risk-table">
+      <thead><tr>
+        <th>#</th><th>{{ t('risk') }}</th><th>{{ t('control') }}</th><th>{{ t('severity') }}</th>
+        <th>{{ t('recommendation') }} / {{ t('risk_status') }}</th>
+      </tr></thead>
+      <tbody>
+      {% for r in risks %}
+        <tr class="{{ 'row-critical' if r.severity in ('high', 'critical') else 'row-attention' }}">
+          <td>{{ r.id }}</td>
+          <td>{{ r.title }}<br><small class="muted">{% if r.incident_id %}<a href="{{ url_for('grc.incident', incident_id=r.incident_id) }}">{{ t('source_incident') }} #{{ r.incident_id }}</a>{% else %}{{ t('manual') }}{% endif %}</small></td>
+          <td>{{ control_name(r.control_id) }}</td>
+          <td><span class="badge badge-{{ r.severity }}">{{ t('level_' ~ r.severity) }}</span></td>
+          <td>
+            <form method="post" action="{{ url_for('grc.update_risk', risk_id=r.id) }}" class="risk-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label class="sr-only" for="rec-{{ r.id }}">{{ t('recommendation') }}</label>
+              <textarea id="rec-{{ r.id }}" name="recommendation" rows="2" required maxlength="2000">{{ r.recommendation }}</textarea>
+              <div class="inline-form">
+                <label class="sr-only" for="st-{{ r.id }}">{{ t('risk_status') }}</label>
+                <select id="st-{{ r.id }}" name="status">
+                  {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == r.status }}>{{ t('risk_status_' ~ s) }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn-small">{{ t('risk_save') }}</button>
+              </div>
+              {% if r.updated_at %}<small class="muted">{{ t('task_last_update') }}: {{ r.updated_at }} · {{ r.updated_by_name or '' }}</small>{% endif %}
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>{{ t('risk_add_title') }}</h2>
+  <form method="post" action="{{ url_for('grc.add_risk') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ risk_fields(controls, severities, severity='medium') }}
+    <button type="submit" class="btn-primary">{{ t('risk_add') }}</button>
+  </form>
+  <p class="muted small">{{ t('controls_note') }}</p>
+</section>
+{% endblock %}

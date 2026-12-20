@@ -95,3 +95,30 @@ CREATE INDEX IF NOT EXISTS idx_incidents_priority ON incidents(priority DESC, id
 CREATE INDEX IF NOT EXISTS idx_alerts_incident ON alerts(incident_id);
 CREATE INDEX IF NOT EXISTS idx_events_incident ON incident_events(incident_id, seq);
 CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status, id);
+
+-- Phase 3: GRC interface.
+CREATE TABLE IF NOT EXISTS risks (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id     INTEGER REFERENCES incidents(id) ON DELETE SET NULL,
+    title           TEXT    NOT NULL,
+    control_id      TEXT    NOT NULL,
+    severity        TEXT    NOT NULL CHECK (severity IN ('low', 'medium', 'high', 'critical')),
+    recommendation  TEXT    NOT NULL,
+    status          TEXT    NOT NULL DEFAULT 'open'
+                    CHECK (status IN ('open', 'in_treatment', 'accepted', 'closed')),
+    created_by      INTEGER REFERENCES users(id),
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_by      INTEGER REFERENCES users(id),
+    updated_at      TEXT
+);
+
+CREATE TABLE IF NOT EXISTS incident_notes (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id     INTEGER NOT NULL REFERENCES incidents(id) ON DELETE CASCADE,
+    author_id       INTEGER REFERENCES users(id),
+    body            TEXT    NOT NULL,
+    created_at      TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_risks_status ON risks(status, id);
+CREATE INDEX IF NOT EXISTS idx_notes_incident ON incident_notes(incident_id, id);

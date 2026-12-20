@@ -1,0 +1,45 @@
+{% macro sev_class(level) -%}
+{{ 'status-attention' if level in ('medium', 'low') else 'status-critical' }}
+{%- endmacro %}
+
+{% macro sev_badge(level) -%}
+<span class="badge badge-{{ level }}">{{ t('severity') }}: {{ t('level_' ~ level) }}</span>
+{%- endmacro %}
+
+{% macro request_card(task) -%}
+<article class="card task task-{{ task['status'] }}">
+  <header class="task-head">
+    <strong>#{{ task['id'] }}</strong>
+    <span class="badge badge-task-{{ task['status'] }}">{{ t('status_' ~ task['status']) }}</span>
+    {% if task['incident_id'] %}
+      <a href="{{ url_for('grc.incident', incident_id=task['incident_id']) }}">{{ t('incident') }} #{{ task['incident_id'] }}</a>
+    {% endif %}
+    {% if task['updated_at'] %}<small class="muted">{{ t('task_last_update') }}: {{ task['updated_at'] }}</small>{% endif %}
+  </header>
+  <div class="side-by-side">
+    <div><h3>{{ t('request_your_text') }}</h3><p class="pre">{{ task['request_text'] }}</p></div>
+    <details><summary>{{ t('request_tech_text') }}</summary><p class="pre muted" dir="ltr">{{ task['technical_text'] }}</p></details>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro risk_fields(controls, severities, title='', control_id='', severity='', recommendation='') -%}
+<label for="risk-title">{{ t('risk') }}</label>
+<input id="risk-title" name="title" type="text" required maxlength="200" value="{{ title }}">
+<div class="two-cols">
+  <div>
+    <label for="risk-control">{{ t('control') }}</label>
+    <select id="risk-control" name="control_id">
+      {% for c in controls %}<option value="{{ c.id }}" {{ 'selected' if c.id == control_id }}>{{ c.name[lang] }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="risk-severity">{{ t('severity') }}</label>
+    <select id="risk-severity" name="severity">
+      {% for s in severities %}<option value="{{ s }}" {{ 'selected' if s == severity }}>{{ t('level_' ~ s) }}</option>{% endfor %}
+    </select>
+  </div>
+</div>
+<label for="risk-rec">{{ t('recommendation') }}</label>
+<textarea id="risk-rec" name="recommendation" rows="3" required maxlength="2000">{{ recommendation }}</textarea>
+{%- endmacro %}

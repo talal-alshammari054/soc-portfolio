@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "grc/_macros.html" import sev_class, sev_badge, request_card, risk_fields with context %}
+{% block title %}{{ t('incident') }} #{{ incident.id }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('grc.dashboard') }}">← {{ t('back') }}</a></p>
+
+<section class="card {{ sev_class(business.severity) }}">
+  <h1>{{ t('incident') }} #{{ incident.id }}</h1>
+  <p>{{ sev_badge(business.severity) }}</p>
+  <h3>{{ t('what_happened') }}</h3>
+  <p>{{ business.summary }}</p>
+  <h3>{{ t('why_matters') }}</h3>
+  <p>{{ business.why }}</p>
+  <h3>{{ t('what_to_do') }}</h3>
+  <p>{{ business.action }}</p>
+  {% if business.related %}<p class="muted small">{{ t('related_findings') }}: {{ business.related|join('، ' if lang == 'ar' else ', ') }}</p>{% endif %}
+  <details>
+    <summary>{{ t('tech_details') }}</summary>
+    <dl class="facts">
+      {% if incident.source_ip %}<dt>{{ t('source_ip') }}</dt><dd dir="ltr">{{ incident.source_ip }} {% if incident.location %}({{ incident.location }}){% endif %}</dd>{% endif %}
+      <dt>{{ t('users') }}</dt><dd dir="ltr">{{ incident.users|join(', ') or t('none') }}</dd>
+      <dt>{{ t('hosts') }}</dt><dd dir="ltr">{{ incident.hosts|join(', ') or t('none') }}</dd>
+      <dt>{{ t('first_seen') }}</dt><dd dir="ltr">{{ incident.first_seen|dt }}</dd>
+      <dt>{{ t('last_seen') }}</dt><dd dir="ltr">{{ incident.last_seen|dt }}</dd>
+      <dt>{{ t('alerts') }}</dt><dd>{% for k in incident.alert_kinds %}<span class="tag">{{ t('kind_' ~ k) }}</span>{% endfor %}</dd>
+      <dt>{{ t('priority') }}</dt><dd>{{ incident.priority }}/100</dd>
+    </dl>
+  </details>
+</section>
+
+<section class="card">
+  <h2>{{ t('controls_title') }}</h2>
+  {% for c in business.controls %}
+  <div class="control">
+    <strong>{{ c.name }}</strong>{% if loop.first %} <span class="badge">{{ t('primary_control') }}</span>{% endif %}
+    <p class="muted small">{{ c.description }}</p>
+  </div>
+  {% endfor %}
+  <p class="muted small">{{ t('controls_note') }}</p>
+</section>
+
+<section class="card">
+  <h2>{{ t('requests_title') }}</h2>
+  <form method="post" action="{{ url_for('grc.create_request', incident_id=incident.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="request_type">{{ t('request_type') }}</label>
+    <select id="request_type" name="request_type">
+      {% for key, label in request_types %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+    <label for="note">{{ t('request_note') }}</label>
+    <textarea id="note" name="note" rows="3" maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">{{ t('request_send') }}</button>
+  </form>
+</section>
+
+<section>
+  <h2>{{ t('requests_list') }}</h2>
+  {% if not incident.tasks %}<p class="card muted">{{ t('requests_empty') }}</p>{% endif %}
+  {% for task in incident.tasks %}{{ request_card(task) }}{% endfor %}
+</section>
+
+<section class="card">
+  <h2>{{ t('notes_title') }}</h2>
+  {% if not incident.notes %}<p class="muted">{{ t('notes_empty') }}</p>{% endif %}
+  {% for n in incident.notes %}
+    <div class="note"><p class="pre">{{ n.body }}</p><small class="muted">{{ n.author }} · {{ n.created_at }}</small></div>
+  {% endfor %}
+  <form method="post" action="{{ url_for('grc.add_note', incident_id=incident.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="body">{{ t('note_body') }}</label>
+    <textarea id="body" name="body" rows="3" required maxlength="2000"></textarea>
+    <button type="submit" class="btn-primary">{{ t('note_add') }}</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>{{ t('risk_register') }}</h2>
+  {% if risks %}
+    <h3>{{ t('risks_for_incident') }}</h3>
+    <ul>{% for r in risks %}<li>#{{ r.id }} {{ r.title }} · {{ t('level_' ~ r.severity) }} · {{ t('risk_status_' ~ r.status) }}</li>{% endfor %}</ul>
+    <p><a href="{{ url_for('grc.risks') }}">{{ t('nav_risks') }} →</a></p>
+  {% endif %}
+  <details {{ 'open' if not risks }}>
+    <summary>{{ t('risk_from_incident') }}</summary>
+    <form method="post" action="{{ url_for('grc.add_incident_risk', incident_id=incident.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {{ risk_fields(controls, severities, title=business.summary, control_id=business.control_ids[0] if business.control_ids else '',
+                     severity=business.severity, recommendation=business.action) }}
+      <button type="submit" class="btn-primary">{{ t('risk_add') }}</button>
+    </form>
+  </details>
+</section>
+{% endblock %}

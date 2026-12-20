@@ -64,11 +64,27 @@ def save_analysis(conn, user_id, filename, fmt, skipped, analysis):
     return upload_id, incident_ids
 
 
+def alert_kinds(conn, incident_ids):
+    """incident id -> alert kinds, highest priority first."""
+    result = {i: [] for i in incident_ids}
+    if not incident_ids:
+        return result
+    marks = ",".join("?" * len(incident_ids))
+    for row in conn.execute(
+            f"SELECT incident_id, kind FROM alerts WHERE incident_id IN ({marks})"
+            " ORDER BY priority DESC, id", tuple(incident_ids)):
+        if row["kind"] not in result[row["incident_id"]]:
+            result[row["incident_id"]].append(row["kind"])
+    return result
+
+
 def list_incidents(conn, limit=100):
-    rows = conn.execute(
-        "SELECT * FROM incidents ORDER BY priority DESC, id DESC LIMIT ?", (limit,)
-    ).fetchall()
-    return [_row(r) for r in rows]
+    rows = [_row(r) for r in conn.execute(
+        "SELECT * FROM incidents ORDER BY priority DESC, id DESC LIMIT ?", (limit,))]
+    kinds = alert_kinds(conn, [r["id"] for r in rows])
+    for row in rows:
+        row["alert_kinds"] = kinds[row["id"]]
+    return rows
 
 
 def get_incident(conn, incident_id):
@@ -79,8 +95,20 @@ def get_incident(conn, incident_id):
         "SELECT * FROM alerts WHERE incident_id = ? ORDER BY priority DESC, id", (incident_id,))]
     incident["timeline"] = [_row(r) for r in conn.execute(
         "SELECT * FROM incident_events WHERE incident_id = ? ORDER BY seq", (incident_id,))]
+    incident["alert_kinds"] = []
+    for alert in incident["alerts"]:
+        if alert["kind"] not in incident["alert_kinds"]:
+            incident["alert_kinds"].append(alert["kind"])
     incident["tasks"] = list_tasks(conn, incident_id=incident_id)
+    incident["notes"] = list_notes(conn, incident_id)
     return incident
+
+
+def list_notes(conn, incident_id):
+    return [dict(r) for r in conn.execute(
+        "SELECT n.id, n.body, n.created_at, u.username AS author, u.role AS author_role"
+        " FROM incident_notes n LEFT JOIN users u ON u.id = n.author_id"
+        " WHERE n.incident_id = ? ORDER BY n.id", (incident_id,))]
 
 
 def summary(conn):
@@ -105,12 +133,14 @@ def list_tasks(conn, incident_id=None):
     return [_row(r) for r in conn.execute(sql, params)]
 
 
-def create_task(conn, request_text, technical_text, incident_id=None, created_by=None):
+def create_task(conn, request_text, technical_text, incident_id=None, created_by=None,
+                request_type="other", translation_source="rules"):
     with conn:
         cur = conn.execute(
-            "INSERT INTO tasks (incident_id, request_text, technical_text, created_by)"
-            " VALUES (?, ?, ?, ?)",
-            (incident_id, request_text, technical_text, created_by),
+            "INSERT INTO tasks (incident_id, request_text, technical_text, created_by,"
+            " request_type, translation_source) VALUES (?, ?, ?, ?, ?, ?)",
+            (incident_id, request_text, technical_text, created_by, request_type,
+             translation_source),
         )
     return cur.lastrowid
 

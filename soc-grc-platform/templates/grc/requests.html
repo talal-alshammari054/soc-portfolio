@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "grc/_macros.html" import request_card with context %}
+{% block title %}{{ t('nav_requests') }}{% endblock %}
+{% block content %}
+<h1>{{ t('nav_requests') }}</h1>
+{% if not tasks %}<p class="card muted">{{ t('requests_empty') }}</p>{% endif %}
+{% for task in tasks %}{{ request_card(task) }}{% endfor %}
+{% endblock %}

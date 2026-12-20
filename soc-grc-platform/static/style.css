@@ -114,3 +114,16 @@ tr.row-normal td:first-child { border-inline-start: 4px solid var(--green); }
 select { font: inherit; padding: .25rem .4rem; border-radius: 6px; border: 1px solid var(--border); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .task-done { opacity: .75; }
+
+/* Phase 3: GRC interface */
+textarea { width: 100%; padding: .55rem .7rem; font: inherit; border: 1px solid var(--border); border-radius: 6px; }
+.card select { min-width: 12rem; }
+.two-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 1rem; }
+.control { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.control:last-of-type { border-bottom: 0; }
+.control p { margin: .2rem 0 0; }
+.note { border-inline-start: 3px solid var(--border); padding: .3rem .75rem; margin-bottom: .6rem; }
+.badge-low { background: #dcfce7; color: var(--green); }
+.risk-table td { min-width: 6rem; }
+.risk-form { display: grid; gap: .35rem; min-width: 16rem; }
+a.btn-outline { text-decoration: none; display: inline-block; }

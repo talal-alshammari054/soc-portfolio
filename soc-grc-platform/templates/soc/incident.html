@@ -77,6 +77,15 @@
   </div>
 </section>
 
+{% if incident.notes %}
+<section class="card">
+  <h2>{{ t('grc_notes_for_soc') }}</h2>
+  {% for n in incident.notes %}
+    <div class="note"><p class="pre">{{ n.body }}</p><small class="muted">{{ n.author }} · {{ n.created_at }}</small></div>
+  {% endfor %}
+</section>
+{% endif %}
+
 {% if incident.tasks %}
 <section>
   <h2>{{ t('nav_tasks') }}</h2>

@@ -34,8 +34,8 @@ TEXTS = {
     },
     "grc_title": {"ar": "واجهة الحوكمة والمخاطر والالتزام (GRC)", "en": "GRC interface"},
     "grc_placeholder": {
-        "ar": "هنا ستظهر الحوادث بلغة واضحة وسجل المخاطر والتقارير (المرحلة 3).",
-        "en": "Plain-language incidents, the risk register and reports will appear here (Phase 3).",
+        "ar": "الحوادث الأمنية بلغة واضحة: ماذا حدث، ولماذا يهم، وما المطلوب، مع الضابط المرتبط بكل حادثة.",
+        "en": "Security incidents in plain language: what happened, why it matters and what to do, with the related control.",
     },
     "demo_note": {
         "ar": "بيئة تجريبية ببيانات وهمية فقط.",
@@ -139,6 +139,71 @@ TEXTS.update({
     "status_in_progress": {"ar": "قيد التنفيذ", "en": "In progress"},
     "status_done": {"ar": "منجزة", "en": "Done"},
     "related_incident": {"ar": "الحادثة المرتبطة", "en": "Related incident"},
+})
+
+TEXTS.update({
+    # GRC navigation and dashboard
+    "nav_grc_incidents": {"ar": "الحوادث", "en": "Incidents"},
+    "nav_risks": {"ar": "سجل المخاطر", "en": "Risk register"},
+    "nav_requests": {"ar": "طلباتي لفريق SOC", "en": "My requests to SOC"},
+    "grc_intro": {
+        "ar": "الحوادث الأمنية بلغة واضحة: ماذا حدث، ولماذا يهم، وما المطلوب، مع الضابط المرتبط بكل حادثة.",
+        "en": "Security incidents in plain language: what happened, why it matters and what to do, with the related control.",
+    },
+    "stat_open_risks": {"ar": "مخاطر مفتوحة", "en": "Open risks"},
+    "what_happened": {"ar": "ماذا حدث؟", "en": "What happened?"},
+    "why_matters": {"ar": "هل هو خطير؟ ولماذا؟", "en": "Is it dangerous, and why?"},
+    "what_to_do": {"ar": "ما المطلوب؟", "en": "What should we do?"},
+    "related_findings": {"ar": "ملاحظات مرتبطة", "en": "Related findings"},
+    "tech_details": {"ar": "التفاصيل التقنية (لفريق SOC)", "en": "Technical details (for the SOC team)"},
+    "open_incident": {"ar": "فتح الحادثة", "en": "Open incident"},
+    "controls_title": {"ar": "الضوابط المرتبطة", "en": "Related controls"},
+    "controls_note": {
+        "ar": "الربط مستوحى من مجالات الضوابط الأساسية للأمن السيبراني (ECC) ويحتاج مراجعة مقابل الوثيقة الرسمية.",
+        "en": "Mapping inspired by NCA ECC domains; it must be reviewed against the official document.",
+    },
+    "primary_control": {"ar": "الضابط الرئيسي", "en": "Primary control"},
+    # requests
+    "requests_title": {"ar": "طلب إجراء من فريق SOC", "en": "Ask the SOC team to act"},
+    "request_type": {"ar": "نوع الطلب", "en": "Request type"},
+    "request_note": {"ar": "ملاحظة (اختيارية، وإلزامية للطلب الآخر)", "en": "Note (optional; required for 'Other')"},
+    "request_send": {"ar": "إرسال الطلب", "en": "Send request"},
+    "request_sent": {"ar": "تم إرسال الطلب #{id} إلى فريق SOC كمهمة تقنية.", "en": "Request #{id} sent to the SOC team as a technical task."},
+    "requests_list": {"ar": "الطلبات وحالتها", "en": "Requests and their status"},
+    "requests_empty": {"ar": "لا توجد طلبات بعد.", "en": "No requests yet."},
+    "request_your_text": {"ar": "طلبك", "en": "Your request"},
+    "request_tech_text": {"ar": "كما وصل لفريق SOC", "en": "As the SOC team received it"},
+    "err_request_note": {"ar": "اكتب وصف الطلب عند اختيار «طلب آخر».", "en": "Describe the request when choosing 'Other'."},
+    # notes
+    "notes_title": {"ar": "الملاحظات", "en": "Notes"},
+    "notes_empty": {"ar": "لا توجد ملاحظات.", "en": "No notes."},
+    "note_body": {"ar": "أضف ملاحظة بلغة واضحة", "en": "Add a plain-language note"},
+    "note_add": {"ar": "إضافة الملاحظة", "en": "Add note"},
+    "note_added": {"ar": "تمت إضافة الملاحظة.", "en": "Note added."},
+    "err_empty_note": {"ar": "الملاحظة فارغة.", "en": "The note is empty."},
+    "grc_notes_for_soc": {"ar": "ملاحظات فريق GRC", "en": "Notes from the GRC team"},
+    # risks
+    "risk_register": {"ar": "سجل المخاطر", "en": "Risk register"},
+    "risk": {"ar": "الخطر", "en": "Risk"},
+    "control": {"ar": "الضابط", "en": "Control"},
+    "recommendation": {"ar": "التوصية", "en": "Recommendation"},
+    "risk_status": {"ar": "الحالة", "en": "Status"},
+    "risk_add_title": {"ar": "إضافة خطر إلى السجل", "en": "Add a risk to the register"},
+    "risk_from_incident": {"ar": "إضافة هذه الحادثة إلى سجل المخاطر", "en": "Add this incident to the risk register"},
+    "risk_add": {"ar": "إضافة إلى السجل", "en": "Add to register"},
+    "risk_save": {"ar": "حفظ", "en": "Save"},
+    "risk_added": {"ar": "تمت إضافة الخطر #{id} إلى السجل.", "en": "Risk #{id} added to the register."},
+    "risk_updated": {"ar": "تم تحديث الخطر #{id}.", "en": "Risk #{id} updated."},
+    "risks_empty": {"ar": "السجل فارغ. أضف خطراً من صفحة حادثة أو من النموذج أدناه.", "en": "The register is empty. Add a risk from an incident page or with the form below."},
+    "risks_for_incident": {"ar": "مخاطر مسجلة لهذه الحادثة", "en": "Risks recorded for this incident"},
+    "err_risk_fields": {"ar": "العنوان والتوصية مطلوبان.", "en": "Title and recommendation are required."},
+    "source_incident": {"ar": "من الحادثة", "en": "From incident"},
+    "risk_status_open": {"ar": "مفتوح", "en": "Open"},
+    "risk_status_in_treatment": {"ar": "قيد المعالجة", "en": "In treatment"},
+    "risk_status_accepted": {"ar": "مقبول", "en": "Accepted"},
+    "risk_status_closed": {"ar": "مغلق", "en": "Closed"},
+    "level_low": {"ar": "منخفضة", "en": "Low"},
+    "manual": {"ar": "يدوي", "en": "Manual"},
 })
 
 bp = Blueprint("i18n", __name__)
